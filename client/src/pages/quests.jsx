@@ -86,7 +86,7 @@ function QuestCard({ task, done, today, highlighted, onToggle, onEdit, onDelete,
           aria-pressed={done}
           aria-label={(done ? "Mark as not done: " : "Complete: ") + task.title}
           className={cn(
-            "vq-quest-check mt-0.5 grid size-11 shrink-0 place-items-center rounded-full border transition-[transform,border-color,background-color,box-shadow] duration-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40",
+            "vq-quest-check mt-0.5 grid size-11 shrink-0 place-items-center rounded-full border transition-[transform,border-color,background-color,box-shadow] duration-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60",
             done
               ? "border-[#E9B84A] bg-[#E9B84A] text-[#1A1204] shadow-[0_0_20px_rgba(233,184,74,0.24)]"
               : "border-[#6D6454] bg-[#0B0804] hover:border-[#E9B84A]/60"
@@ -108,13 +108,13 @@ function QuestCard({ task, done, today, highlighted, onToggle, onEdit, onDelete,
           </h2>
 
           {task.description && (
-            <p className="mt-1 line-clamp-2 text-[0.86rem] leading-snug text-[#9A8F7B]">
+            <p className="mt-1 line-clamp-2 text-[0.9375rem] leading-snug text-[#9A8F7B]">
               {task.description}
             </p>
           )}
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[0.75rem] font-medium text-[#D6C9B2]">
+            <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[0.8125rem] font-medium text-[#D6C9B2]">
               {FREQUENCY_LABEL[task.frequency] || "Daily"}
             </span>
             {habit.isHabit && (
@@ -122,7 +122,7 @@ function QuestCard({ task, done, today, highlighted, onToggle, onEdit, onDelete,
                 title={`Earned after ${habit.target} consecutive ${
                   task.frequency === "weekly" ? "weeks" : "days"
                 }`}
-                className="rounded-full border border-[#E9B84A]/25 bg-[#E9B84A]/10 px-2.5 py-1 text-[0.75rem] font-semibold text-[#E9C46A]"
+                className="rounded-full border border-[#E9B84A]/25 bg-[#E9B84A]/10 px-2.5 py-1 text-[0.8125rem] font-semibold text-[#E9C46A]"
               >
                 Habit
               </span>
@@ -130,7 +130,7 @@ function QuestCard({ task, done, today, highlighted, onToggle, onEdit, onDelete,
             {streak.current > 1 && (
               <span
                 title={`${streak.current}-${task.frequency === "weekly" ? "week" : "day"} streak on this quest`}
-                className="inline-flex items-center gap-1 rounded-full bg-[#E9B84A]/10 px-2.5 py-1 text-[0.75rem] font-semibold text-[#E9C46A]"
+                className="inline-flex items-center gap-1 rounded-full bg-[#E9B84A]/10 px-2.5 py-1 text-[0.8125rem] font-semibold text-[#E9C46A]"
               >
                 <Flame className="size-3" fill="currentColor" strokeWidth={0} aria-hidden />
                 {streak.current}
@@ -139,7 +139,7 @@ function QuestCard({ task, done, today, highlighted, onToggle, onEdit, onDelete,
             )}
             <span
               className={cn(
-                "rounded-full px-2.5 py-1 text-[0.75rem] font-semibold",
+                "rounded-full px-2.5 py-1 text-[0.8125rem] font-semibold",
                 done
                   ? "bg-white/[0.03] text-[#8F8574]"
                   : "bg-[#E9B84A]/12 text-[#E0B04A]"
@@ -150,7 +150,7 @@ function QuestCard({ task, done, today, highlighted, onToggle, onEdit, onDelete,
             {due && (
               <span
                 className={cn(
-                  "rounded-full px-2.5 py-1 text-[0.75rem] font-medium",
+                  "rounded-full px-2.5 py-1 text-[0.8125rem] font-medium",
                   due.overdue && !done
                     ? "bg-[#E9A28C]/10 text-[#E9A28C]"
                     : "bg-white/[0.04] text-[#A99D88]"
@@ -169,7 +169,7 @@ function QuestCard({ task, done, today, highlighted, onToggle, onEdit, onDelete,
               onClick={() => onFocus(task)}
               aria-label={"Start a focus session for " + task.title}
               title="Focus session"
-              className="-mr-1 grid size-11 place-items-center rounded-full text-[#B7A98D] transition-colors hover:bg-[#E9B84A]/10 hover:text-[#E9C46A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40 active:scale-95"
+              className="-mr-1 grid size-11 place-items-center rounded-full text-[#B7A98D] transition-colors hover:bg-[#E9B84A]/10 hover:text-[#E9C46A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60 active:scale-95"
             >
               <Timer className="size-[17px]" strokeWidth={1.9} />
             </button>
@@ -179,7 +179,7 @@ function QuestCard({ task, done, today, highlighted, onToggle, onEdit, onDelete,
             <button
               type="button"
               aria-label={"Options for " + task.title}
-              className="-mr-1 -mt-0.5 grid size-11 shrink-0 place-items-center rounded-full text-[#CFC2AA] transition-colors hover:bg-white/[0.06] hover:text-[#F7EFDD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40"
+              className="-mr-1 -mt-0.5 grid size-11 shrink-0 place-items-center rounded-full text-[#CFC2AA] transition-colors hover:bg-white/[0.06] hover:text-[#F7EFDD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
             >
               <MoreHorizontal className="size-[18px]" />
             </button>
@@ -191,7 +191,7 @@ function QuestCard({ task, done, today, highlighted, onToggle, onEdit, onDelete,
           >
             <DropdownMenuItem
               onSelect={() => onEdit(task)}
-              className="gap-2 rounded-xl px-3 py-2 text-[0.82rem] focus:bg-white/[0.06] focus:text-[#F7EFDD]"
+              className="gap-2 rounded-xl px-3 py-2 text-[0.9375rem] focus:bg-white/[0.06] focus:text-[#F7EFDD]"
             >
               <Pencil className="size-3.5" />
               Edit quest
@@ -199,7 +199,7 @@ function QuestCard({ task, done, today, highlighted, onToggle, onEdit, onDelete,
             <DropdownMenuItem
               variant="destructive"
               onSelect={() => onDelete(task)}
-              className="gap-2 rounded-xl px-3 py-2 text-[0.82rem] text-[#E9A28C] focus:bg-[#E9A28C]/10 focus:text-[#E9A28C]"
+              className="gap-2 rounded-xl px-3 py-2 text-[0.9375rem] text-[#E9A28C] focus:bg-[#E9A28C]/10 focus:text-[#E9A28C]"
             >
               <Trash2 className="size-3.5" />
               Delete
@@ -372,7 +372,7 @@ export default function Quests() {
             onClick={() => setFilter(item.value)}
             aria-pressed={filter === item.value}
             className={cn(
-              "h-11 whitespace-nowrap rounded-full text-[0.6875rem] font-semibold tracking-[-0.01em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40 min-[360px]:text-[0.8125rem]",
+              "h-11 whitespace-nowrap rounded-full text-[0.75rem] font-semibold tracking-[-0.01em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60 min-[360px]:text-[0.875rem]",
               filter === item.value
                 ? "bg-[#2B251B] text-[#F7EFDD] shadow-[inset_0_1px_0_rgba(255,244,205,0.07)]"
                 : "text-[#CFC2AA] hover:text-[#F7EFDD]"
@@ -393,7 +393,7 @@ export default function Quests() {
                 : "No " + activeFilter.label.toLowerCase() + " quests"}
           </p>
           {filter === "habits" && (
-            <p className="mx-auto mt-2 max-w-[19rem] text-[0.72rem] leading-relaxed text-[#8B8170]">
+            <p className="mx-auto mt-2 max-w-[19rem] text-[0.8125rem] leading-relaxed text-[#8B8170]">
               Complete a daily quest three days in a row, or a weekly quest three
               weeks in a row.
             </p>

@@ -87,7 +87,7 @@ function Stat({ value, label }) {
       <p className="text-[1.55rem] font-semibold leading-none tracking-[-0.035em] text-[#F7EFDD] tabular-nums">
         {value}
       </p>
-      <p className="mt-2 text-[0.6875rem] leading-tight text-[#9D927E] min-[360px]:text-[0.75rem]">{label}</p>
+      <p className="mt-2 text-[0.75rem] leading-tight text-[#9D927E] min-[360px]:text-[0.8125rem]">{label}</p>
     </div>
   );
 }
@@ -423,7 +423,7 @@ export default function Profile() {
                 <Camera className="size-3.5" strokeWidth={1.9} />
               </span>
             </button>
-            <span className="pointer-events-none absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#E9B84A]/35 bg-[#171008] px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-[#EAC46C] shadow-[0_6px_16px_rgba(0,0,0,0.5)]">
+            <span className="pointer-events-none absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#E9B84A]/35 bg-[#171008] px-2.5 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-[#EAC46C] shadow-[0_6px_16px_rgba(0,0,0,0.5)]">
               Level {level}
             </span>
           </div>
@@ -439,15 +439,15 @@ export default function Profile() {
             <h1 className="break-words px-2 text-[1.75rem] font-semibold leading-tight tracking-[-0.035em] text-[#F7EFDD]">
               {currentUser.name}
             </h1>
-            <p className="mx-auto mt-1.5 max-w-[17rem] break-all text-[0.84rem] leading-snug text-[#A99D88]">
+            <p className="mx-auto mt-1.5 max-w-[17rem] break-all text-[0.9375rem] leading-snug text-[#A99D88]">
               {currentUser.email}
             </p>
-            <p className="mt-1 text-[0.74rem] text-[#8B8170]">
+            <p className="mt-1 text-[0.8125rem] text-[#8B8170]">
               Member since {formatMemberSince(currentUser.createdAt)}
             </p>
 
             <div className="mx-auto mt-4 w-full max-w-[15.5rem]">
-              <div className="flex items-center justify-between text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-[#8B8170]">
+              <div className="flex items-center justify-between text-[0.75rem] font-medium uppercase tracking-[0.1em] text-[#8B8170]">
                 <span>Progress</span>
                 <span className="tabular-nums tracking-[0.04em] text-[#B8A98C]">
                   {xp} / {XP_PER_LEVEL} XP
@@ -474,7 +474,7 @@ export default function Profile() {
                 type="button"
                 onClick={() => setStreakOpen(true)}
                 aria-haspopup="dialog"
-                className="group inline-flex min-h-11 items-center gap-0.5 rounded-full px-2.5 text-[0.65rem] font-semibold text-[#8B8170] transition-colors hover:text-[#E9C46A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/45"
+                className="group inline-flex min-h-11 items-center gap-0.5 rounded-full px-2.5 text-[0.75rem] font-semibold text-[#8B8170] transition-colors hover:text-[#E9C46A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/45"
               >
                 Streak details
                 <ChevronRight
@@ -495,7 +495,7 @@ export default function Profile() {
         <button
           type="button"
           onClick={() => setEditOpen(true)}
-          className="group flex min-w-0 items-center justify-center gap-1.5 px-1.5 py-3.5 text-[0.72rem] font-medium text-[#D9CDB6] transition-colors hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E4B94A]/45"
+          className="group flex min-w-0 items-center justify-center gap-1.5 px-1.5 py-3.5 text-[0.8125rem] font-medium text-[#D9CDB6] transition-colors hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E4B94A]/45"
         >
           <Pencil
             className="size-3.5 shrink-0 text-[#C9A85B] transition-colors group-hover:text-[#E9C46A]"
@@ -508,7 +508,7 @@ export default function Profile() {
         <button
           type="button"
           onClick={() => setSettingsOpen(true)}
-          className="group flex min-w-0 items-center justify-center gap-1.5 px-1.5 py-3.5 text-[0.72rem] font-medium text-[#D9CDB6] transition-colors hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E4B94A]/45"
+          className="group flex min-w-0 items-center justify-center gap-1.5 px-1.5 py-3.5 text-[0.8125rem] font-medium text-[#D9CDB6] transition-colors hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E4B94A]/45"
         >
           <Settings2
             className="size-3.5 shrink-0 text-[#C9A85B] transition-colors group-hover:text-[#E9C46A]"
@@ -521,7 +521,7 @@ export default function Profile() {
         <button
           type="button"
           onClick={handleLogout}
-          className="group flex min-w-0 items-center justify-center gap-1.5 px-1.5 py-3.5 text-[0.72rem] font-medium text-[#D9A79A] transition-colors hover:bg-[#E9A28C]/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E9A28C]/45"
+          className="group flex min-w-0 items-center justify-center gap-1.5 px-1.5 py-3.5 text-[0.8125rem] font-medium text-[#D9A79A] transition-colors hover:bg-[#E9A28C]/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E9A28C]/45"
         >
           <LogOut
             className="size-3.5 shrink-0 text-[#D9A79A]"
@@ -543,11 +543,11 @@ export default function Profile() {
             <h2 className="text-[1.25rem] font-semibold tracking-[-0.025em] text-[#F3EBD9]">
               Badges
             </h2>
-            <p className="mt-1 text-[0.75rem] leading-snug text-[#8B8170]">
+            <p className="mt-1 text-[0.8125rem] leading-snug text-[#8B8170]">
               Tap a badge for details.
             </p>
           </div>
-          <p className="rounded-full border border-[#E9B84A]/20 bg-[#E9B84A]/[0.06] px-2.5 py-1 text-[0.75rem] font-medium tabular-nums text-[#9D927E]">
+          <p className="rounded-full border border-[#E9B84A]/20 bg-[#E9B84A]/[0.06] px-2.5 py-1 text-[0.8125rem] font-medium tabular-nums text-[#9D927E]">
             <span className="text-[#E9C46A]">{badgeCount}</span> of {BADGES.length}
           </p>
         </div>
@@ -563,11 +563,11 @@ export default function Profile() {
             <h2 className="text-[1.25rem] font-semibold tracking-[-0.025em] text-[#F3EBD9]">
               Trail Collection
             </h2>
-            <p className="mt-1 text-[0.75rem] leading-snug text-[#8B8170]">
+            <p className="mt-1 text-[0.8125rem] leading-snug text-[#8B8170]">
               Items your runner picks up on quests.
             </p>
           </div>
-          <p className="rounded-full border border-[#E9B84A]/20 bg-[#E9B84A]/[0.06] px-2.5 py-1 text-[0.75rem] font-medium tabular-nums text-[#9D927E]">
+          <p className="rounded-full border border-[#E9B84A]/20 bg-[#E9B84A]/[0.06] px-2.5 py-1 text-[0.8125rem] font-medium tabular-nums text-[#9D927E]">
             <span className="text-[#E9C46A]">{collectedTotal}</span> of {COLLECTIBLES.length}
           </p>
         </div>
@@ -583,12 +583,12 @@ export default function Profile() {
                   style={{ background: rarity.color }}
                 />
                 <span
-                  className="text-[0.72rem] font-semibold uppercase tracking-[0.14em]"
+                  className="text-[0.8125rem] font-semibold uppercase tracking-[0.14em]"
                   style={{ color: rarity.color }}
                 >
                   {rarity.name}
                 </span>
-                <span className="text-[0.6875rem] tabular-nums text-[#8B8170]">
+                <span className="text-[0.75rem] tabular-nums text-[#8B8170]">
                   {ownedInTier.length} / {items.length}
                 </span>
               </div>
@@ -599,7 +599,7 @@ export default function Profile() {
                     return (
                       <span
                         key={item.id}
-                        className="flex items-center gap-1 rounded-full border border-dashed border-white/[0.1] px-2.5 py-1 text-[0.75rem] text-[#5C5344]"
+                        className="flex items-center gap-1 rounded-full border border-dashed border-white/[0.1] px-2.5 py-1 text-[0.8125rem] text-[#5C5344]"
                       >
                         ???
                       </span>
@@ -609,7 +609,7 @@ export default function Profile() {
                     <span
                       key={item.id}
                       title={item.flavor}
-                      className="flex items-center gap-1 rounded-full border px-2.5 py-1 text-[0.75rem] font-medium text-[#EDE3CF]"
+                      className="flex items-center gap-1 rounded-full border px-2.5 py-1 text-[0.8125rem] font-medium text-[#EDE3CF]"
                       style={{ borderColor: `${rarity.color}66`, background: `${rarity.color}14` }}
                     >
                       <CollectibleIcon

@@ -267,7 +267,7 @@ export default function JourneyCard({
             <span
               role="status"
               aria-live="polite"
-              className="vq-journey-milestone flex min-h-8 items-center gap-1.5 rounded-full border border-[#E9B84A]/45 bg-[#F0E3C7] px-2.5 py-1 text-[0.6875rem] font-semibold leading-tight text-[#2B1E0F]"
+              className="vq-journey-milestone flex min-h-8 items-center gap-1.5 rounded-full border border-[#E9B84A]/45 bg-[#F0E3C7] px-2.5 py-1 text-[0.75rem] font-semibold leading-tight text-[#2B1E0F]"
             >
               <Sparkles className="size-3 shrink-0" strokeWidth={2.2} />
               Entering {regionBanner.name}
@@ -276,13 +276,13 @@ export default function JourneyCard({
             <span
               role="status"
               aria-live="polite"
-              className="vq-journey-milestone flex min-h-8 items-center gap-1.5 rounded-full border border-[#E9B84A]/45 bg-[#F0E3C7] px-2.5 py-1 text-[0.6875rem] font-semibold leading-tight text-[#2B1E0F]"
+              className="vq-journey-milestone flex min-h-8 items-center gap-1.5 rounded-full border border-[#E9B84A]/45 bg-[#F0E3C7] px-2.5 py-1 text-[0.75rem] font-semibold leading-tight text-[#2B1E0F]"
             >
               <MapPin className="size-3 shrink-0" strokeWidth={2.2} />
               {milestone.name}
             </span>
           ) : nextRegion ? (
-            <span className="flex min-h-8 max-w-full items-center gap-1.5 rounded-full border border-[#24190E]/20 bg-[#E7D5B0]/55 px-2.5 py-1 text-[0.6875rem] font-medium leading-tight text-[#2B1E0F]">
+            <span className="flex min-h-8 max-w-full items-center gap-1.5 rounded-full border border-[#24190E]/20 bg-[#E7D5B0]/55 px-2.5 py-1 text-[0.75rem] font-medium leading-tight text-[#2B1E0F]">
               {nextRegion.name} · {formatDistance(Math.max(nextRegion.unlockAt - regionTotal, 0))} to go
             </span>
           ) : (
@@ -291,7 +291,7 @@ export default function JourneyCard({
           <button
             type="button"
             onClick={onCustomize}
-            className="flex h-11 items-center gap-1.5 rounded-full border border-[#24190E]/20 bg-[#E7D5B0]/55 px-3 text-[0.66rem] font-medium text-[#2B1E0F] transition-colors hover:border-[#24190E]/40 hover:bg-[#E7D5B0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24190E]/35"
+            className="flex h-11 items-center gap-1.5 rounded-full border border-[#24190E]/20 bg-[#E7D5B0]/55 px-3 text-[0.75rem] font-medium text-[#2B1E0F] transition-colors hover:border-[#24190E]/40 hover:bg-[#E7D5B0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24190E]/35"
           >
             <Palette className="size-3.5" strokeWidth={1.9} />
             Change
@@ -301,7 +301,7 @@ export default function JourneyCard({
         {gain && (
           <span
             key={gain.id}
-            className="vq-journey-gain absolute right-5 top-[4.7rem] z-30 whitespace-nowrap text-[0.76rem] font-semibold tabular-nums text-[#2B1E0F]"
+            className="vq-journey-gain absolute right-5 top-[4.7rem] z-30 whitespace-nowrap text-[0.8125rem] font-semibold tabular-nums text-[#2B1E0F]"
           >
             {formatDistanceGain(gain.meters)}
           </span>
@@ -312,7 +312,7 @@ export default function JourneyCard({
             key={collectibleBanner.drop.itemId}
             role="status"
             aria-live="polite"
-            className="vq-cutscene-loot absolute bottom-3 left-4 z-30 inline-flex min-h-8 max-w-[calc(100%-2rem)] items-center gap-1.5 rounded-full px-2.5 text-[0.7rem] font-semibold"
+            className="vq-cutscene-loot absolute bottom-3 left-4 z-30 inline-flex min-h-8 max-w-[calc(100%-2rem)] items-center gap-1.5 rounded-full px-2.5 text-[0.8125rem] font-semibold"
             style={{ "--loot-color": rarityById(collectibleBanner.drop.rarity).color }}
           >
             <LootIcon item={collectibleBanner.drop} />
@@ -327,7 +327,7 @@ export default function JourneyCard({
           <span
             role="status"
             aria-live="polite"
-            className="absolute bottom-3 left-4 z-30 inline-flex min-h-8 items-center gap-1.5 rounded-full border border-[#E9B84A]/35 bg-[#140F08]/90 px-2.5 text-[0.625rem] font-semibold text-[#D8B66A] backdrop-blur-sm"
+            className="absolute bottom-3 left-4 z-30 inline-flex min-h-8 items-center gap-1.5 rounded-full border border-[#E9B84A]/35 bg-[#140F08]/90 px-2.5 text-[0.75rem] font-semibold text-[#D8B66A] backdrop-blur-sm"
           >
             <Ban className="size-3" strokeWidth={2.2} aria-hidden="true" />
             Daily collectible cap reached
@@ -344,27 +344,27 @@ export default function JourneyCard({
                 {formatDistance(displayTotal)}
               </p>
               {todayMeters > 0 && (
-                <span className="text-[0.66rem] font-medium text-[#B99A5B]">
+                <span className="text-[0.75rem] font-medium text-[#B99A5B]">
                   {formatDistanceGain(todayMeters)} today
                 </span>
               )}
             </div>
-            <p className="mt-1.5 text-[0.7rem] text-[#8F8574]">Total distance</p>
+            <p className="mt-1.5 text-[0.8125rem] text-[#8F8574]">Total distance</p>
           </div>
 
           <button
             type="button"
             onClick={onOpenStreak}
-            className="flex shrink-0 items-center gap-2 rounded-2xl border border-[#E9B84A]/18 bg-[#E9B84A]/[0.055] px-3 py-2 text-left transition-colors hover:border-[#E9B84A]/35 hover:bg-[#E9B84A]/[0.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45"
+            className="flex shrink-0 items-center gap-2 rounded-2xl border border-[#E9B84A]/18 bg-[#E9B84A]/[0.055] px-3 py-2 text-left transition-colors hover:border-[#E9B84A]/35 hover:bg-[#E9B84A]/[0.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
           >
             <span className="grid size-7 place-items-center rounded-full bg-[#E9B84A]/12 text-[#E9C46A]">
               <Flame className="size-3.5" strokeWidth={2} />
             </span>
             <span>
-              <span className="block text-[0.72rem] font-semibold leading-tight text-[#F1D28D]">
+              <span className="block text-[0.8125rem] font-semibold leading-tight text-[#F1D28D]">
                 {rewardMultiplier}× bonus
               </span>
-              <span className="mt-0.5 block text-[0.6875rem] leading-tight text-[#8D8069]">
+              <span className="mt-0.5 block text-[0.75rem] leading-tight text-[#8D8069]">
                 {streakLabel}
               </span>
             </span>
@@ -372,7 +372,7 @@ export default function JourneyCard({
         </div>
 
         <div className="mt-4">
-          <div className="flex items-center justify-between gap-4 text-[0.6875rem] text-[#8F8574] max-[399px]:flex-col max-[399px]:items-start max-[399px]:gap-1">
+          <div className="flex items-center justify-between gap-4 text-[0.75rem] text-[#8F8574] max-[399px]:flex-col max-[399px]:items-start max-[399px]:gap-1">
             <span className="truncate max-[399px]:max-w-full">{previousLabel}</span>
             <span className="shrink-0 tabular-nums text-[#B99A5B]">
               {progress.next ? `${formatDistance(progress.remaining)} to next` : "All markers cleared"}
@@ -394,7 +394,7 @@ export default function JourneyCard({
             <h2 className="text-[0.88rem] font-semibold tracking-[-0.01em] text-[#E8DDC8]">
               Today’s quests
             </h2>
-            <span className="text-[0.6875rem] text-[#8F8574]">
+            <span className="text-[0.75rem] text-[#8F8574]">
               {pendingCount ? `${pendingCount} left` : tasks.length ? "All clear" : "No quests"}
             </span>
           </div>
@@ -402,7 +402,7 @@ export default function JourneyCard({
             <button
               type="button"
               onClick={onViewAll}
-              className="inline-flex min-h-11 items-center px-1 text-[0.68rem] font-medium text-[#C4A45F] transition-colors hover:text-[#F2CE69] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45"
+              className="inline-flex min-h-11 items-center px-1 text-[0.75rem] font-medium text-[#C4A45F] transition-colors hover:text-[#F2CE69] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
             >
               View all
             </button>
@@ -449,7 +449,7 @@ export default function JourneyCard({
                   aria-pressed={done}
                   aria-label={`${done ? "Mark as not done" : "Complete"}: ${task.title}. ${meta}`}
                   className={cn(
-                    "group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors hover:bg-white/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/35",
+                    "group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors hover:bg-white/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60",
                     done && "opacity-55"
                   )}
                 >
@@ -467,13 +467,13 @@ export default function JourneyCard({
                   <span className="min-w-0 flex-1">
                     <span
                       className={cn(
-                        "block truncate text-[0.82rem] font-medium text-[#EEE4D0]",
+                        "block truncate text-[0.9375rem] font-medium text-[#EEE4D0]",
                         done && "text-[#8C806C] line-through decoration-[#8C806C]/60"
                       )}
                     >
                       {task.title}
                     </span>
-                    <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[0.6875rem] text-[#8F8574]">
+                    <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[0.75rem] text-[#8F8574]">
                       <span>{FREQUENCY_LABEL[task.frequency] ?? "Quest"}</span>
                       {dueCopy && (
                         <>
@@ -496,7 +496,7 @@ export default function JourneyCard({
 
                   <span
                     className={cn(
-                      "shrink-0 text-right text-[0.7rem] font-semibold tabular-nums",
+                      "shrink-0 text-right text-[0.8125rem] font-semibold tabular-nums",
                       done ? "text-[#8F8574]" : "text-[#D8B66A]"
                     )}
                   >
@@ -511,13 +511,13 @@ export default function JourneyCard({
             <span className="grid size-9 shrink-0 place-items-center rounded-full border border-[#E9B84A]/20 bg-[#E9B84A]/[0.06] text-[#D8B66A]">
               <Plus className="size-4" strokeWidth={2} />
             </span>
-            <p className="min-w-0 flex-1 text-[0.78rem] font-medium text-[#E8DDC8]">
+            <p className="min-w-0 flex-1 text-[0.875rem] font-medium text-[#E8DDC8]">
               No quests due today
             </p>
             <button
               type="button"
               onClick={onAdd}
-              className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[#E9B84A]/25 px-4 text-[0.66rem] font-semibold text-[#D8B66A] transition-colors hover:bg-[#E9B84A]/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[#E9B84A]/25 px-4 text-[0.75rem] font-semibold text-[#D8B66A] transition-colors hover:bg-[#E9B84A]/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
             >
               Add quest
             </button>

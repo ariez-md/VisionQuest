@@ -76,7 +76,7 @@ function EventCard({ event, today, highlighted = false, onToggleItem, onEdit, on
               type="button"
               onClick={() => onOpenAlbum(event.id)}
               aria-label={"Photos for " + event.title}
-              className="-my-0.5 grid size-11 place-items-center rounded-full text-[#CFC2AA] transition-colors hover:bg-white/[0.06] hover:text-[#F7EFDD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40"
+              className="-my-0.5 grid size-11 place-items-center rounded-full text-[#CFC2AA] transition-colors hover:bg-white/[0.06] hover:text-[#F7EFDD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
             >
               <Images className="size-[18px]" strokeWidth={1.8} />
             </button>
@@ -87,7 +87,7 @@ function EventCard({ event, today, highlighted = false, onToggleItem, onEdit, on
             <button
               type="button"
               aria-label={"Options for " + event.title}
-              className="-mr-1 -mt-0.5 grid size-11 shrink-0 place-items-center rounded-full text-[#CFC2AA] transition-colors hover:bg-white/[0.06] hover:text-[#F7EFDD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40"
+              className="-mr-1 -mt-0.5 grid size-11 shrink-0 place-items-center rounded-full text-[#CFC2AA] transition-colors hover:bg-white/[0.06] hover:text-[#F7EFDD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
             >
               <MoreHorizontal className="size-[18px]" />
             </button>
@@ -99,7 +99,7 @@ function EventCard({ event, today, highlighted = false, onToggleItem, onEdit, on
           >
             <DropdownMenuItem
               onSelect={() => onEdit(event)}
-              className="min-h-11 gap-2 rounded-xl px-3 py-2 text-[0.82rem] focus:bg-white/[0.06] focus:text-[#F7EFDD]"
+              className="min-h-11 gap-2 rounded-xl px-3 py-2 text-[0.9375rem] focus:bg-white/[0.06] focus:text-[#F7EFDD]"
             >
               <Pencil className="size-3.5" />
               Edit event
@@ -107,7 +107,7 @@ function EventCard({ event, today, highlighted = false, onToggleItem, onEdit, on
             <DropdownMenuItem
               variant="destructive"
               onSelect={() => onDelete(event)}
-              className="min-h-11 gap-2 rounded-xl px-3 py-2 text-[0.82rem] text-[#E9A28C] focus:bg-[#E9A28C]/10 focus:text-[#E9A28C]"
+              className="min-h-11 gap-2 rounded-xl px-3 py-2 text-[0.9375rem] text-[#E9A28C] focus:bg-[#E9A28C]/10 focus:text-[#E9A28C]"
             >
               <Trash2 className="size-3.5" />
               Delete
@@ -120,12 +120,12 @@ function EventCard({ event, today, highlighted = false, onToggleItem, onEdit, on
       {totalItems > 0 && (
         <div className="mt-5">
           <div className="flex items-center justify-between gap-3">
-            <span className="text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-[#8B8170]">
+            <span className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-[#8B8170]">
               Checklist
             </span>
             <span
               aria-live="polite"
-              className="text-[0.75rem] tabular-nums text-[#A99D88]"
+              className="text-[0.8125rem] tabular-nums text-[#A99D88]"
             >
               {doneItems} of {totalItems}
             </span>
@@ -156,7 +156,7 @@ function EventCard({ event, today, highlighted = false, onToggleItem, onEdit, on
               onClick={() => onToggleItem(event.id, item.id)}
               aria-pressed={item.done}
               aria-label={(item.done ? "Mark as not done: " : "Complete: ") + item.text}
-              className="flex min-h-11 w-full items-center gap-2.5 rounded-lg py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/35"
+              className="flex min-h-11 w-full items-center gap-2.5 rounded-lg py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
             >
               <span
                 aria-hidden
@@ -189,7 +189,7 @@ function EventCard({ event, today, highlighted = false, onToggleItem, onEdit, on
           type="button"
           onClick={() => onOpenAlbum(event.id)}
           aria-label={"Photos for " + event.title}
-          className="mt-5 flex w-full gap-1 overflow-hidden rounded-[0.9rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45"
+          className="mt-5 flex w-full gap-1 overflow-hidden rounded-[0.9rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
         >
           {stripPhotos.map((photo) => (
             <img
@@ -206,12 +206,12 @@ function EventCard({ event, today, highlighted = false, onToggleItem, onEdit, on
 
       {totalItems === 0 && (
         <div className="mt-auto pt-7">
-          <p className="text-[0.82rem] text-[#8F8574]">No checklist items yet.</p>
+          <p className="text-[0.9375rem] text-[#8F8574]">No checklist items yet.</p>
           <button
             type="button"
             onClick={() => onEdit(event)}
             aria-label={`Add checklist to ${event.title}`}
-            className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#E9B84A]/25 px-3.5 text-[0.75rem] font-semibold text-[#D8B66A] transition-colors hover:bg-[#E9B84A]/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40"
+            className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#E9B84A]/25 px-3.5 text-[0.8125rem] font-semibold text-[#D8B66A] transition-colors hover:bg-[#E9B84A]/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
           >
             <Plus className="size-3.5" strokeWidth={2.2} />
             Add checklist
@@ -356,7 +356,7 @@ export default function Events() {
           onClick={() => setViewMode("list")}
           aria-pressed={viewMode === "list"}
           className={cn(
-            "inline-flex min-h-11 items-center rounded-full border px-4 text-[0.8125rem] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40",
+            "inline-flex min-h-11 items-center rounded-full border px-4 text-[0.875rem] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60",
             viewMode === "list"
               ? "border-[#E9B84A]/35 bg-[#E9B84A]/[0.08] text-[#F1D28D]"
               : "border-white/[0.08] text-[#8F8574] hover:border-white/[0.14] hover:text-[#D8CDB6]"
@@ -369,7 +369,7 @@ export default function Events() {
           onClick={() => setViewMode("month")}
           aria-pressed={viewMode === "month"}
           className={cn(
-            "inline-flex min-h-11 items-center rounded-full border px-4 text-[0.8125rem] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40",
+            "inline-flex min-h-11 items-center rounded-full border px-4 text-[0.875rem] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60",
             viewMode === "month"
               ? "border-[#E9B84A]/35 bg-[#E9B84A]/[0.08] text-[#F1D28D]"
               : "border-white/[0.08] text-[#8F8574] hover:border-white/[0.14] hover:text-[#D8CDB6]"
@@ -404,7 +404,7 @@ export default function Events() {
               <button
                 type="button"
                 onClick={() => openAdd(selectedDate)}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#E9B84A]/25 px-3.5 text-[0.75rem] font-semibold text-[#D8B66A] transition-colors hover:bg-[#E9B84A]/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#E9B84A]/25 px-3.5 text-[0.8125rem] font-semibold text-[#D8B66A] transition-colors hover:bg-[#E9B84A]/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
               >
                 <Plus className="size-3.5" strokeWidth={2.2} />
                 Add event
@@ -427,7 +427,7 @@ export default function Events() {
                 ))}
               </div>
             ) : (
-              <p className="mt-4 rounded-2xl border border-dashed border-white/[0.08] px-4 py-6 text-center text-[0.8rem] text-[#8F8574]">
+              <p className="mt-4 rounded-2xl border border-dashed border-white/[0.08] px-4 py-6 text-center text-[0.875rem] text-[#8F8574]">
                 No events on this day.
               </p>
             )}

@@ -223,7 +223,7 @@ export default function EventDialog({ open, onOpenChange, event = null, initialD
                       )}
                       strokeWidth={1.9}
                     />
-                    <span className="text-[0.75rem] font-semibold leading-none">{type}</span>
+                    <span className="text-[0.8125rem] font-semibold leading-none">{type}</span>
                   </button>
                 );
               })}
@@ -264,7 +264,7 @@ export default function EventDialog({ open, onOpenChange, event = null, initialD
           <div>
             <div className="flex items-baseline justify-between gap-3">
               <span className={cn(fieldLabelClass, "mb-0")}>Checklist</span>
-              <span className="text-[0.6875rem] font-medium tabular-nums text-[#8F8574]">
+              <span className="text-[0.75rem] font-medium tabular-nums text-[#8F8574]">
                 {items.length ? doneCount + " / " + items.length + " ready" : "Optional"}
               </span>
             </div>
@@ -281,7 +281,7 @@ export default function EventDialog({ open, onOpenChange, event = null, initialD
                     aria-pressed={item.done}
                     aria-label={(item.done ? "Mark as not done: " : "Mark as done: ") + (item.text || "item")}
                     className={cn(
-                      "grid size-11 shrink-0 place-items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40",
+                      "grid size-11 shrink-0 place-items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60",
                       item.done
                         ? "border-[#E9B84A] bg-[#E9B84A] text-[#1A1204]"
                         : "border-[#6D6454] text-transparent hover:border-[#E9B84A]/60"
@@ -315,7 +315,7 @@ export default function EventDialog({ open, onOpenChange, event = null, initialD
             <button
               type="button"
               onClick={addItem}
-              className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-[#E9B84A]/25 text-[0.78rem] font-medium text-[#C9A85B] transition-colors hover:border-[#E9B84A]/45 hover:bg-[#E9B84A]/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40"
+              className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-[#E9B84A]/25 text-[0.875rem] font-medium text-[#C9A85B] transition-colors hover:border-[#E9B84A]/45 hover:bg-[#E9B84A]/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40"
             >
               <Plus className="size-3.5" strokeWidth={2.2} aria-hidden />
               Add checklist item

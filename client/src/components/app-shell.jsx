@@ -248,7 +248,7 @@ export default function AppShell({
         data-open={addMenuOpen ? "true" : "false"}
         className={
           isDesktop
-            ? "group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[linear-gradient(180deg,#F2CE69,#D9A62B)] px-3.5 text-[0.78rem] font-semibold text-[#1A1206] shadow-[0_10px_24px_-14px_rgba(233,184,74,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] transition-[transform,filter,box-shadow] duration-200 hover:-translate-y-0.5 hover:brightness-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D488] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0703]"
+            ? "group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[linear-gradient(180deg,#F2CE69,#D9A62B)] px-3.5 text-[0.875rem] font-semibold text-[#1A1206] shadow-[0_10px_24px_-14px_rgba(233,184,74,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] transition-[transform,filter,box-shadow] duration-200 hover:-translate-y-0.5 hover:brightness-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D488] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0703]"
             : "vq-add-orb vq-gold-orb grid size-[3.25rem] shrink-0 place-items-center rounded-full transition-[transform,box-shadow,filter] duration-300 ease-out hover:-translate-y-0.5 active:scale-90 focus-visible:outline-none"
         }
       >
@@ -282,7 +282,7 @@ export default function AppShell({
           } ${addMenuClosing ? "vq-menu-out pointer-events-none" : "vq-menu-in"}`}
         >
           <div className="vq-menu-header px-2 pb-2.5 pt-1">
-            <p className="text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-[#9B8F7A]">
+            <p className="text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-[#9B8F7A]">
               Quick add
             </p>
           </div>
@@ -298,12 +298,12 @@ export default function AppShell({
                   type="button"
                   onClick={() => chooseAddAction(action)}
                   style={{ animationDelay: `${70 + index * 55}ms` }}
-                  className="vq-menu-item group flex min-h-[5.7rem] flex-col items-center justify-center gap-2.5 rounded-[1.2rem] border border-white/[0.05] bg-white/[0.045] px-2 py-3 text-center transition-[transform,background-color,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#E9B84A]/30 hover:bg-white/[0.065] hover:shadow-[0_12px_26px_-18px_rgba(0,0,0,0.9)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45"
+                  className="vq-menu-item group flex min-h-[5.7rem] flex-col items-center justify-center gap-2.5 rounded-[1.2rem] border border-white/[0.05] bg-white/[0.045] px-2 py-3 text-center transition-[transform,background-color,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#E9B84A]/30 hover:bg-white/[0.065] hover:shadow-[0_12px_26px_-18px_rgba(0,0,0,0.9)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
                 >
                   <span className="grid size-10 place-items-center rounded-[0.9rem] bg-[#E9B84A]/10 text-[#E9C46A] transition-[transform,background-color] duration-300 group-hover:scale-105 group-hover:bg-[#E9B84A]/15">
                     <Icon className="size-[1.1rem]" strokeWidth={1.8} />
                   </span>
-                  <span className="text-[0.73rem] font-semibold tracking-[-0.01em] text-[#F0E6D2]">
+                  <span className="text-[0.8125rem] font-semibold tracking-[-0.01em] text-[#F0E6D2]">
                     {label}
                   </span>
                 </button>
@@ -389,7 +389,7 @@ export default function AppShell({
                     onClick={() => onNavigate?.(id)}
                     aria-label={label}
                     aria-current={isActive ? "page" : undefined}
-                    className={`group relative flex min-w-0 flex-1 items-center justify-center gap-2 px-2.5 text-[0.78rem] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E4B94A]/50 ${
+                    className={`group relative flex min-w-0 flex-1 items-center justify-center gap-2 px-2.5 text-[0.875rem] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E4B94A]/50 ${
                       isActive
                         ? "text-[#F7EFDD]"
                         : "text-[#8F8574] hover:bg-white/[0.035] hover:text-[#D8CDB6]"
@@ -446,7 +446,7 @@ export default function AppShell({
                 onClick={() => onNavigate?.("profile")}
                 aria-label="Open profile"
                 title={currentUser?.name || "Profile"}
-                className="ml-0.5 grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-[#E9B84A]/35 bg-[#171008] text-[0.68rem] font-semibold text-[#E9C46A] transition-colors hover:border-[#E9B84A]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/50"
+                className="ml-0.5 grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-[#E9B84A]/35 bg-[#171008] text-[0.75rem] font-semibold text-[#E9C46A] transition-colors hover:border-[#E9B84A]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/50"
               >
                 {currentUser?.avatar ? (
                   <img src={currentUser.avatar} alt="" className="size-full object-cover" />

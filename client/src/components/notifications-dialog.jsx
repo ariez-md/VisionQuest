@@ -87,7 +87,7 @@ export default function NotificationsDialog({
           Quests and events that need your attention.
         </DialogDescription>
 
-        <div className="relative mt-2 max-h-[min(62vh,25rem)] overflow-y-auto overscroll-contain px-2 pb-3">
+        <div className="relative mt-2 vq-scroll max-h-[min(62vh,25rem)] overflow-y-auto overscroll-contain px-2 pb-3">
           {notifications.length === 0 ? (
             <div className="flex flex-col items-center px-4 pb-3 pt-7 text-center">
               <span className="relative grid size-12 place-items-center rounded-full border border-[#E9B84A]/25 bg-[#E9B84A]/[0.06] text-[#E9C46A]">
@@ -112,7 +112,7 @@ export default function NotificationsDialog({
                     key={item.id}
                     type="button"
                     onClick={() => openItem(item.to)}
-                    className="group flex w-full items-start gap-3 rounded-2xl px-3 py-3.5 text-left transition-colors hover:bg-white/[0.035] focus-visible:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40"
+                    className="group flex w-full items-start gap-3 rounded-2xl px-3 py-3.5 text-left transition-colors hover:bg-white/[0.035] focus-visible:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
                   >
                     <span
                       className={cn(
@@ -131,13 +131,13 @@ export default function NotificationsDialog({
                       <span className="block text-[0.88rem] font-semibold leading-snug tracking-[-0.01em] text-[#F2E9D7]">
                         {item.title}
                       </span>
-                      <span className="mt-1 block text-[0.73rem] leading-relaxed text-[#8F8574]">
+                      <span className="mt-1 block text-[0.8125rem] leading-relaxed text-[#8F8574]">
                         {item.detail}
                       </span>
                     </span>
 
                     <span className="flex shrink-0 flex-col items-end gap-2 pl-1 pt-0.5">
-                      <span className="whitespace-nowrap text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#A98F5E]">
+                      <span className="whitespace-nowrap text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-[#A98F5E]">
                         {item.meta}
                       </span>
                       <ChevronRight

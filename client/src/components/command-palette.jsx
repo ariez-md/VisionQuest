@@ -217,7 +217,7 @@ export default function CommandPalette({ open, onOpenChange }) {
             }
             className="h-14 min-w-0 flex-1 bg-transparent text-base text-[#F7EFDD] outline-none placeholder:text-[#8F8574]"
           />
-          <kbd className="hidden shrink-0 rounded-md border border-white/10 px-1.5 py-0.5 text-[0.625rem] font-medium text-[#8F8574] sm:block">
+          <kbd className="hidden shrink-0 rounded-md border border-white/10 px-1.5 py-0.5 text-[0.75rem] font-medium text-[#8F8574] sm:block">
             Esc
           </kbd>
         </div>
@@ -226,16 +226,16 @@ export default function CommandPalette({ open, onOpenChange }) {
           id="command-results"
           role="listbox"
           aria-label="Search results"
-          className="max-h-[min(27rem,58svh)] overflow-y-auto overscroll-contain p-2"
+          className="vq-scroll max-h-[min(27rem,58svh)] overflow-y-auto overscroll-contain p-2"
         >
           {items.length === 0 ? (
-            <p className="px-3 py-10 text-center text-[0.8rem] text-[#8F8574]">
+            <p className="px-3 py-10 text-center text-[0.875rem] text-[#8F8574]">
               Nothing matches “{query}”.
             </p>
           ) : (
             groups.map((group) => (
               <div key={group.label} className="pb-1 last:pb-0">
-                <p className="px-2 pb-1 pt-2 text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-[#8F8574]">
+                <p className="px-2 pb-1 pt-2 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-[#8F8574]">
                   {group.label}
                 </p>
 
@@ -275,11 +275,11 @@ export default function CommandPalette({ open, onOpenChange }) {
                         <Icon className="size-3.5" strokeWidth={1.9} />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[0.84rem] font-medium">
+                        <span className="block truncate text-[0.9375rem] font-medium">
                           {item.label}
                         </span>
                         {item.hint && (
-                          <span className="mt-0.5 block truncate text-[0.7rem] text-[#8F8574]">
+                          <span className="mt-0.5 block truncate text-[0.8125rem] text-[#8F8574]">
                             {item.hint}
                           </span>
                         )}

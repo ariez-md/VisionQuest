@@ -10,13 +10,14 @@ import { notify } from "@/lib/notify";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Login() {
-  const { login } = useApp();
+  const { login, loginDemo } = useApp();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
+  const [demoLoading, setDemoLoading] = useState(false);
 
   function updateField(setter, key) {
     return (event) => {
@@ -68,6 +69,19 @@ export default function Login() {
     navigate("/dashboard");
   }
 
+  async function handleDemo() {
+    setFormError("");
+    setDemoLoading(true);
+    const result = await loginDemo();
+    setDemoLoading(false);
+    if (!result.ok) {
+      setFormError(result.error);
+      return;
+    }
+    notify({ title: "Demo ready", icon: Compass });
+    navigate("/dashboard");
+  }
+
   return (
     <AuthShell
       title="VisionQuest"
@@ -116,6 +130,26 @@ export default function Login() {
           Log in
         </button>
       </form>
+
+      <div className="vq-rise mt-5" style={{ animationDelay: "240ms" }}>
+        <div className="flex items-center gap-3 px-1" aria-hidden>
+          <span className="h-px flex-1 bg-[#9A8248]/25" />
+          <span className="text-xs text-[#9A8248]">or</span>
+          <span className="h-px flex-1 bg-[#9A8248]/25" />
+        </div>
+
+        <button
+          type="button"
+          onClick={handleDemo}
+          disabled={demoLoading}
+          className="mt-5 h-[3.25rem] w-full rounded-full border border-[#9A8248]/40 text-sm font-medium text-[#E7D3A8] transition-colors hover:border-[#D9B65C]/70 hover:text-[#F3E3BE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0703] disabled:opacity-60"
+        >
+          {demoLoading ? "Loading the demo…" : "Open the demo account"}
+        </button>
+        <p className="mt-2.5 px-1 text-center text-xs leading-relaxed text-[#9A8248]">
+          A sample account with history. Nothing to fill in.
+        </p>
+      </div>
 
       <p
         className="vq-rise mt-7 text-center text-sm text-[#9A8248]"

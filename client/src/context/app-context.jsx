@@ -73,6 +73,12 @@ export function AppProvider({ children }) {
  : "false";
  }, [preferences.reduceMotion]);
 
+ useEffect(() => {
+ document.documentElement.dataset.comfort = preferences.comfort
+  ? "true"
+  : "false";
+ }, [preferences.comfort]);
+
  const userTasks = useMemo(
  () => (currentUser ? state.tasks.filter((task) => task.userId === currentUser.id) : []),
  [state.tasks, currentUser]

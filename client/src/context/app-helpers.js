@@ -7,6 +7,7 @@ export const DEFAULT_PREFERENCES = {
  notificationDot: true,
  badgeAlerts: true,
  reduceMotion: false,
+ comfort: false,
 };
 
 export function preferencesOf(user) {

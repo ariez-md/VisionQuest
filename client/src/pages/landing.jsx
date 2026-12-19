@@ -114,7 +114,7 @@ export default function Landing() {
         </p>
 
         <p
-          className="vq-rise mt-3 max-w-[20rem] text-[0.8rem] leading-relaxed text-[#B3A078] sm:text-sm"
+          className="vq-rise mt-3 max-w-[20rem] text-[0.875rem] leading-relaxed text-[#B3A078] sm:text-sm"
           style={{ animationDelay: "280ms" }}
         >
           Turn tasks, habits, and events into quests.
@@ -140,11 +140,11 @@ export default function Landing() {
             Get Started
           </Link>
 
-          <p className="mt-[clamp(0.85rem,2.2vh,1.25rem)] text-[0.8rem] text-[#9A8248] sm:text-sm">
+          <p className="mt-[clamp(0.85rem,2.2vh,1.25rem)] text-[0.875rem] text-[#9A8248] sm:text-sm">
             Already have an account?{" "}
             <Link
               to="/login"
-              className="font-medium text-[#D9B65C] underline decoration-[#D9B65C]/30 underline-offset-4 transition-colors hover:text-[#EFCB74] hover:decoration-[#EFCB74]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0703]"
+              className="vq-hit-slop inline-block py-1.5 font-medium text-[#D9B65C] underline decoration-[#D9B65C]/30 underline-offset-4 transition-colors hover:text-[#EFCB74] hover:decoration-[#EFCB74]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0703]"
             >
               Log in
             </Link>

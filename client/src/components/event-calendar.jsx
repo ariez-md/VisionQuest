@@ -133,7 +133,7 @@ export default function EventCalendar({ events, selectedDate, onSelectDate, toda
           <button
             type="button"
             onClick={goToday}
-            className="inline-flex min-h-11 shrink-0 items-center px-0.5 text-[0.68rem] font-medium text-[#C9A85B] transition-colors hover:text-[#F1CE79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40 sm:px-1 sm:text-[0.7rem]"
+            className="inline-flex min-h-11 shrink-0 items-center px-0.5 text-[0.75rem] font-medium text-[#C9A85B] transition-colors hover:text-[#F1CE79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40 sm:px-1 sm:text-[0.8125rem]"
           >
             Today
           </button>
@@ -154,7 +154,7 @@ export default function EventCalendar({ events, selectedDate, onSelectDate, toda
           <span
             key={`${weekday.name}-${index}`}
             title={weekday.name}
-            className="grid h-6 place-items-center text-[0.625rem] font-semibold uppercase tracking-[0.08em] text-[#8F8574]"
+            className="grid h-6 place-items-center text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-[#8F8574]"
           >
             {weekday.short}
           </span>
@@ -192,7 +192,7 @@ export default function EventCalendar({ events, selectedDate, onSelectDate, toda
             >
               <span
                 className={cn(
-                  "grid size-6 shrink-0 place-items-center rounded-full text-[0.7rem] tabular-nums",
+                  "grid size-6 shrink-0 place-items-center rounded-full text-[0.8125rem] tabular-nums",
                   isToday
                     ? "bg-[#E9B84A] font-semibold text-[#241804]"
                     : selectedDay
@@ -209,14 +209,14 @@ export default function EventCalendar({ events, selectedDate, onSelectDate, toda
                 {dayEvents.slice(0, 2).map((event) => (
                   <span
                     key={event.id}
-                    className="flex min-w-0 items-center gap-1 rounded-[0.3rem] bg-white/[0.04] px-1 py-0.5 text-[0.6875rem] leading-tight text-[#B9AD97]"
+                    className="flex min-w-0 items-center gap-1 rounded-[0.3rem] bg-white/[0.04] px-1 py-0.5 text-[0.75rem] leading-tight text-[#B9AD97]"
                   >
                     <span aria-hidden className="size-1 shrink-0 rounded-full bg-[#C9A85B]" />
                     <span className="truncate">{event.title}</span>
                   </span>
                 ))}
                 {count > 2 && (
-                  <span className="px-1 text-[0.625rem] leading-tight text-[#8F8574]">
+                  <span className="px-1 text-[0.75rem] leading-tight text-[#8F8574]">
                     +{count - 2} more
                   </span>
                 )}
@@ -227,7 +227,7 @@ export default function EventCalendar({ events, selectedDate, onSelectDate, toda
                   <span key={event.id} className="size-1.5 rounded-full bg-[#C9A85B]" />
                 ))}
                 {count > 3 && (
-                  <span className="text-[0.625rem] leading-none text-[#8F8574]">+{count - 3}</span>
+                  <span className="text-[0.75rem] leading-none text-[#8F8574]">+{count - 3}</span>
                 )}
               </span>
             </button>

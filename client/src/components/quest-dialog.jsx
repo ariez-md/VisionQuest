@@ -190,7 +190,7 @@ export default function QuestDialog({ open, onOpenChange, task = null }) {
                       )}
                       strokeWidth={1.9}
                     />
-                    <span className="text-[0.72rem] font-semibold leading-none">
+                    <span className="text-[0.8125rem] font-semibold leading-none">
                       {label}
                     </span>
                   </button>
@@ -199,7 +199,7 @@ export default function QuestDialog({ open, onOpenChange, task = null }) {
             </div>
           </fieldset>
 
-          <p className="flex items-center gap-1.5 text-[0.7rem] text-[#8F8574]">
+          <p className="flex items-center gap-1.5 text-[0.8125rem] text-[#8F8574]">
             <Zap aria-hidden className="size-3 shrink-0 text-[#C9A85B]" strokeWidth={2} />
             Earns
             <span className="font-semibold text-[#C9A85B]">

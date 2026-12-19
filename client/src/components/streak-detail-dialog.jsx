@@ -134,7 +134,7 @@ export default function StreakDetailDialog({
           description="Every completed quest keeps the fire going."
         />
 
-        <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6">
+        <div className="relative vq-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6">
           <section className="relative mt-4 overflow-hidden rounded-[1.5rem] border border-[#E9B84A]/25 bg-[linear-gradient(145deg,rgba(49,34,14,0.9),rgba(12,8,4,0.96)_62%)] p-5 shadow-[inset_0_1px_0_rgba(255,244,205,0.05)]">
             <div
               aria-hidden
@@ -143,20 +143,20 @@ export default function StreakDetailDialog({
 
             <div className="relative flex items-center justify-between gap-4">
               <div>
-                <p className="text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-[#CFC2AA]">
+                <p className="text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-[#CFC2AA]">
                   Current streak
                 </p>
                 <p className="mt-2 flex items-baseline gap-2 leading-none">
                   <span className="text-[3.6rem] font-semibold tracking-[-0.055em] text-[#F7EFDD]">
                     {streak.current}
                   </span>
-                  <span className="text-[0.86rem] font-medium text-[#B9A98B]">
+                  <span className="text-[0.9375rem] font-medium text-[#B9A98B]">
                     {streak.current === 1 ? "day" : "days"}
                   </span>
                 </p>
                 <p
                   className={cn(
-                    "mt-2 text-[0.75rem] font-medium",
+                    "mt-2 text-[0.8125rem] font-medium",
                     todayActive ? "text-[#C9A85B]" : "text-[#8B8170]"
                   )}
                 >
@@ -190,13 +190,13 @@ export default function StreakDetailDialog({
                 type="button"
                 onClick={() => changeMonth(-1)}
                 aria-label="Previous month"
-                className="grid size-8 place-items-center rounded-full text-[#8B8170] transition-colors hover:bg-white/[0.04] hover:text-[#F3EBD9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40"
+                className="grid size-8 place-items-center rounded-full text-[#8B8170] transition-colors hover:bg-white/[0.04] hover:text-[#F3EBD9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
               >
                 <ChevronLeft className="size-3.5" strokeWidth={2} aria-hidden />
               </button>
               <span
                 aria-live="polite"
-                className="min-w-[6.4rem] text-center text-[0.75rem] font-semibold tracking-[-0.01em] text-[#B9AD97]"
+                className="min-w-[6.4rem] text-center text-[0.8125rem] font-semibold tracking-[-0.01em] text-[#B9AD97]"
               >
                 {monthLabel}
               </span>
@@ -205,7 +205,7 @@ export default function StreakDetailDialog({
                 onClick={() => changeMonth(1)}
                 disabled={isCurrentMonth}
                 aria-label="Next month"
-                className="grid size-8 place-items-center rounded-full text-[#8B8170] transition-colors hover:bg-white/[0.04] hover:text-[#F3EBD9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40 disabled:pointer-events-none disabled:opacity-30"
+                className="grid size-8 place-items-center rounded-full text-[#8B8170] transition-colors hover:bg-white/[0.04] hover:text-[#F3EBD9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60 disabled:pointer-events-none disabled:opacity-30"
               >
                 <ChevronRight className="size-3.5" strokeWidth={2} aria-hidden />
               </button>
@@ -222,7 +222,7 @@ export default function StreakDetailDialog({
                 <span
                   key={`${label}-${index}`}
                   aria-hidden
-                  className="pb-0.5 text-center text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-[#8F8574]"
+                  className="pb-0.5 text-center text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-[#8F8574]"
                 >
                   {label}
                 </span>
@@ -244,7 +244,7 @@ export default function StreakDetailDialog({
                     <span
                       key={day.iso}
                       aria-hidden
-                      className="grid aspect-square place-items-center rounded-[0.5rem] text-[0.6875rem] tabular-nums text-[#554D41]"
+                      className="grid aspect-square place-items-center rounded-[0.5rem] text-[0.75rem] tabular-nums text-[#554D41]"
                     >
                       {day.day}
                     </span>
@@ -261,7 +261,7 @@ export default function StreakDetailDialog({
                     aria-label={label}
                     title={label}
                     className={cn(
-                      "grid aspect-square cursor-pointer place-items-center rounded-[0.5rem] border text-[0.6875rem] font-medium tabular-nums transition-[border-color,background-color,box-shadow] hover:border-[#E9B84A]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45",
+                      "grid aspect-square cursor-pointer place-items-center rounded-[0.5rem] border text-[0.75rem] font-medium tabular-nums transition-[border-color,background-color,box-shadow] hover:border-[#E9B84A]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60",
                       DAY_CLASSES[Math.min(day.count, DAY_CLASSES.length - 1)],
                       day.today && "ring-1 ring-[#F7DA91]/80 ring-offset-2 ring-offset-[#0A0704]",
                       selectedDay === day.iso &&
@@ -282,10 +282,10 @@ export default function StreakDetailDialog({
             {selectedDay ? (
               <>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <p className="text-[0.75rem] font-semibold text-[#E8DDC8]">
+                  <p className="text-[0.8125rem] font-semibold text-[#E8DDC8]">
                     {formatDateLong(selectedDay)}
                   </p>
-                  <p className="text-[0.75rem] font-medium text-[#C9A85B]">
+                  <p className="text-[0.8125rem] font-medium text-[#C9A85B]">
                     {dayActivity[selectedDay]?.count
                       ? `${dayActivity[selectedDay].count} quest${
                           dayActivity[selectedDay].count === 1 ? "" : "s"
@@ -298,13 +298,13 @@ export default function StreakDetailDialog({
                   </p>
                 </div>
                 {dayActivity[selectedDay]?.titles?.length > 0 && (
-                  <p className="mt-1.5 line-clamp-2 text-[0.75rem] leading-relaxed text-[#8B8170]">
+                  <p className="mt-1.5 line-clamp-2 text-[0.8125rem] leading-relaxed text-[#8B8170]">
                     {dayActivity[selectedDay].titles.join(" · ")}
                   </p>
                 )}
               </>
             ) : (
-              <p className="text-[0.75rem] text-[#8F8574]">
+              <p className="text-[0.8125rem] text-[#8F8574]">
                 Tap a day to see its quests.
               </p>
             )}
@@ -312,23 +312,23 @@ export default function StreakDetailDialog({
 
           <div className="mt-3 grid grid-cols-2 gap-2">
             <div className="rounded-[1.15rem] border border-white/[0.06] bg-white/[0.02] px-3.5 py-3">
-              <p className="text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-[#8F8574]">
+              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-[#8F8574]">
                 Active days
               </p>
               <p className="mt-1.5 text-[1.15rem] font-semibold tracking-[-0.02em] text-[#F3EBD9]">
                 {activeDays}
-                <span className="ml-1 text-[0.66rem] font-medium text-[#8B8170]">
+                <span className="ml-1 text-[0.75rem] font-medium text-[#8B8170]">
                   this month
                 </span>
               </p>
             </div>
             <div className="rounded-[1.15rem] border border-white/[0.06] bg-white/[0.02] px-3.5 py-3">
-              <p className="text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-[#8F8574]">
+              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-[#8F8574]">
                 Best streak
               </p>
               <p className="mt-1.5 text-[1.15rem] font-semibold tracking-[-0.02em] text-[#F3EBD9]">
                 {streak.longest}
-                <span className="ml-1 text-[0.66rem] font-medium text-[#8B8170]">
+                <span className="ml-1 text-[0.75rem] font-medium text-[#8B8170]">
                   {streak.longest === 1 ? "day" : "days"}
                 </span>
               </p>

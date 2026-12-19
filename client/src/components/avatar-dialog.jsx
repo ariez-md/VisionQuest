@@ -178,7 +178,7 @@ export default function AvatarDialog({ open, onOpenChange, user, initials }) {
             notify({ title: "Profile photo removed", icon: Trash2, tone: "neutral" });
           }}
                 disabled={busy}
-                className="h-10 rounded-full text-[0.8rem] font-medium text-[#8F8574] transition-colors hover:text-[#E9A28C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9A28C]/40 disabled:opacity-50"
+                className="h-10 rounded-full text-[0.875rem] font-medium text-[#8F8574] transition-colors hover:text-[#E9A28C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9A28C]/40 disabled:opacity-50"
               >
                 Remove photo
               </button>

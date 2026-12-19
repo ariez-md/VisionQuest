@@ -118,7 +118,7 @@ function LevelRing({ level, progress, xp }) {
         </svg>
         <div className="relative text-center">
           <span className="block text-xl font-semibold leading-none text-[#F7EFDD]">{level}</span>
-          <span className="mt-1 block text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-[#E0AE3E]">
+          <span className="mt-1 block text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-[#E0AE3E]">
             Level
           </span>
         </div>
@@ -139,14 +139,14 @@ function LevelRing({ level, progress, xp }) {
           className="absolute -top-[5px] right-[2.1rem] size-2.5 rotate-45 rounded-[2px] border-l border-t border-[#E9B84A]/30 bg-[#140F08]"
         />
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-[#C6A45E]">
+          <span className="text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-[#C6A45E]">
             Level {level}
           </span>
-          <span className="text-[0.6875rem] tabular-nums text-[#9A8F7B]">{percent}%</span>
+          <span className="text-[0.75rem] tabular-nums text-[#9A8F7B]">{percent}%</span>
         </div>
         <p className="mt-1.5 flex items-baseline gap-1 text-[0.95rem] font-semibold leading-none tabular-nums text-[#F7EFDD]">
           {xpIntoLevel}
-          <span className="text-[0.66rem] font-medium tracking-[0.04em] text-[#9A8F7B]">
+          <span className="text-[0.75rem] font-medium tracking-[0.04em] text-[#9A8F7B]">
             / {XP_PER_LEVEL} XP
           </span>
         </p>
@@ -156,7 +156,7 @@ function LevelRing({ level, progress, xp }) {
             style={{ width: `${Math.max(percent, 2)}%` }}
           />
         </div>
-        <p className="mt-1.5 text-[0.66rem] leading-snug text-[#9A8F7B]">
+        <p className="mt-1.5 text-[0.75rem] leading-snug text-[#9A8F7B]">
           {remaining} XP to level {level + 1}
         </p>
       </div>
@@ -344,7 +344,7 @@ export default function Dashboard() {
           <div className="min-w-0">
             <h2
               id="week-heading"
-              className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#CFC2AA]"
+              className="text-[0.8125rem] font-semibold uppercase tracking-[0.18em] text-[#CFC2AA]"
             >
               This week
             </h2>
@@ -352,11 +352,11 @@ export default function Dashboard() {
               <span className="text-[3.4rem] font-semibold tracking-[-0.05em] text-[#F7EFDD]">
                 {weekCompletions}
               </span>
-              <span className="text-[1.6rem] font-medium text-[#6E6555]">
+              <span className="text-[1.6rem] font-medium text-[#9A8F7B]">
                 / {weekOpportunities}
               </span>
             </p>
-            <p className="mt-2 text-[0.85rem] text-[#9A8F7B]">quests completed</p>
+            <p className="mt-2 text-[0.9375rem] text-[#9A8F7B]">quests completed</p>
           </div>
 
           <LevelRing level={level} progress={progress} xp={totalXP} />
@@ -366,7 +366,7 @@ export default function Dashboard() {
           type="button"
           onClick={() => setWeekOpen(true)}
           aria-haspopup="dialog"
-          className="relative mt-3 flex min-h-11 w-full items-center justify-between border-t border-white/[0.06] pt-3 text-left text-[0.73rem] text-[#A99D88] transition-colors hover:text-[#E9D9B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40"
+          className="relative mt-3 flex min-h-11 w-full items-center justify-between border-t border-white/[0.06] pt-3 text-left text-[0.8125rem] text-[#A99D88] transition-colors hover:text-[#E9D9B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40"
         >
           <span>Week in review</span>
           <ChevronRight className="size-3.5" strokeWidth={1.9} />
@@ -376,12 +376,12 @@ export default function Dashboard() {
           {nextUpQuests.length > 0 && (
             <section className="hidden md:block rounded-[1.75rem] border border-white/[0.07] bg-[#0F0B06]/70 p-5 shadow-[inset_0_1px_0_rgba(255,244,205,0.035)]">
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#A6977D]">
+                <h2 className="text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-[#A6977D]">
                   Next up
                 </h2>
                 <Link
                   to="/quests"
-                  className="rounded-full px-2 py-1 text-[0.72rem] font-medium text-[#CDB78B] transition-colors hover:text-[#F1D28D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/45"
+                  className="rounded-full px-2 py-1 text-[0.8125rem] font-medium text-[#CDB78B] transition-colors hover:text-[#F1D28D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/45"
                 >
                   All quests
                 </Link>
@@ -397,10 +397,10 @@ export default function Dashboard() {
                         <ListTodo className="size-[15px]" strokeWidth={1.8} />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[0.8rem] font-medium leading-snug text-[#E8DDC8]">
+                        <span className="block truncate text-[0.875rem] font-medium leading-snug text-[#E8DDC8]">
                           {task.title}
                         </span>
-                        <span className="mt-0.5 block text-[0.68rem] text-[#8B8170]">
+                        <span className="mt-0.5 block text-[0.75rem] text-[#8B8170]">
                           {task.dueDate
                             ? task.dueDate < today
                               ? "Overdue"
@@ -453,10 +453,10 @@ export default function Dashboard() {
           {upcomingEvents.length === 0 ? (
             <Link
               to="/events"
-              className="group flex h-[10.5rem] w-full flex-col justify-end rounded-[1.5rem] border border-dashed border-[#E9B84A]/20 bg-[#0E0A06]/60 p-4 transition-colors hover:border-[#E9B84A]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40 md:col-span-2"
+              className="group flex h-[10.5rem] w-full flex-col justify-end rounded-[1.5rem] border border-dashed border-[#E9B84A]/20 bg-[#0E0A06]/60 p-4 transition-colors hover:border-[#E9B84A]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60 md:col-span-2"
             >
               <p className="text-[1.02rem] font-semibold text-[#EDE3CF]">Nothing planned yet</p>
-              <span className="mt-3 inline-flex items-center gap-1 text-[0.72rem] font-medium text-[#C9A85B]">
+              <span className="mt-3 inline-flex items-center gap-1 text-[0.8125rem] font-medium text-[#C9A85B]">
                 Plan something
                 <ArrowRight
                   className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -488,17 +488,17 @@ export default function Dashboard() {
                       ? `View event: ${event.title}, ${doneItems} of ${totalItems} checklist items complete`
                       : "View event: " + event.title
                   }
-                  className="vq-event-card relative isolate flex h-[10.5rem] w-[42%] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[1.5rem] border border-[#E9B84A]/25 p-4 transition-colors hover:border-[#E9B84A]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40 md:h-44 md:w-auto md:min-w-0"
+                  className="vq-event-card relative isolate flex h-[10.5rem] w-[42%] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[1.5rem] border border-[#E9B84A]/25 p-4 transition-colors hover:border-[#E9B84A]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60 md:h-44 md:w-auto md:min-w-0"
                 >
                   <EventCardTexture />
-                  <span className="absolute left-4 top-4 z-10 rounded-full border border-[#E9B84A]/13 bg-[#E9B84A]/12 px-2.5 py-1 text-[0.75rem] font-semibold text-[#E0B04A]">
+                  <span className="absolute left-4 top-4 z-10 rounded-full border border-[#E9B84A]/13 bg-[#E9B84A]/12 px-2.5 py-1 text-[0.8125rem] font-semibold text-[#E0B04A]">
                     {label}
                   </span>
                   <div className="relative z-10">
                     <h3 className="line-clamp-2 text-[1.02rem] font-semibold leading-snug text-[#F6EEDC]">
                       {event.title}
                     </h3>
-                    <p className="mt-0.5 truncate text-[0.78rem] text-[#948A78]">
+                    <p className="mt-0.5 truncate text-[0.875rem] text-[#948A78]">
                       {event.eventType || "Your event"}
                     </p>
 
@@ -514,14 +514,14 @@ export default function Dashboard() {
                               style={{ width: progress + "%" }}
                             />
                           </span>
-                          <span className="shrink-0 text-[0.6875rem] font-medium tabular-nums text-[#B9A98B]">
+                          <span className="shrink-0 text-[0.75rem] font-medium tabular-nums text-[#B9A98B]">
                             {doneItems}/{totalItems}
                           </span>
                         </div>
                         {nextItem && (
                           <p
                             title={nextItem}
-                            className="mt-1.5 truncate text-[0.75rem] leading-snug text-[#8B8170]"
+                            className="mt-1.5 truncate text-[0.8125rem] leading-snug text-[#8B8170]"
                           >
                             Next: {nextItem}
                           </p>

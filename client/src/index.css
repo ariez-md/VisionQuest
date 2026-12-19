@@ -973,7 +973,7 @@ html[data-reduce-motion="true"] *::after {
   }
 
   .vq-badge-back-status {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     line-height: 1;
@@ -981,7 +981,7 @@ html[data-reduce-motion="true"] *::after {
   }
 
   .vq-badge-back-title {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     line-height: 1.15;
     text-wrap: balance;
@@ -990,7 +990,7 @@ html[data-reduce-motion="true"] *::after {
   .vq-badge-back-desc {
     display: -webkit-box;
     overflow: hidden;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     line-height: 1.3;
     text-wrap: pretty;
     -webkit-box-orient: vertical;
@@ -2504,4 +2504,110 @@ display:none}
 }
 html[data-reduce-motion="true"] .vq-avatar .vq-avatar-idle {
   animation: none !important;
+}
+
+/* ==========================================================================
+   Readability and low-vision support
+   --------------------------------------------------------------------------
+   Three additions that work together: a comfortable reading mode the user can
+   switch on, support for the operating system's own contrast preference, and
+   scrollbars that stay visible so it is obvious when more content exists.
+   ========================================================================== */
+
+/* Visible scrollbars. The app hid them globally, which removes the only cue
+   that a panel scrolls. A thin themed bar costs no layout space. */
+.vq-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #4A4030 transparent;
+}
+@media (prefers-contrast: more) {
+  .vq-scroll {
+    scrollbar-color: #C9A85B transparent;
+  }
+}
+@supports not (scrollbar-color: auto) {
+  .vq-scroll {
+    scrollbar-width: auto;
+  }
+  .vq-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .vq-scroll::-webkit-scrollbar-thumb {
+    background: #4A4030;
+    border-radius: 999px;
+  }
+  .vq-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* Comfort mode -------------------------------------------------------------
+   Switched on from Settings. Body copy is scaled a step and given more air;
+   display type is left alone so the layout keeps its shape. These rules are
+   unlayered on purpose, so they outrank the Tailwind utility classes that set
+   the original sizes without needing a class added to every element. */
+html[data-comfort="true"] p,
+html[data-comfort="true"] li,
+html[data-comfort="true"] dd,
+html[data-comfort="true"] blockquote {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+html[data-comfort="true"] small {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+html[data-comfort="true"] input,
+html[data-comfort="true"] textarea,
+html[data-comfort="true"] select {
+  font-size: 1.0625rem;
+}
+html[data-comfort="true"] .vq-prose {
+  max-width: 68ch;
+}
+
+/* System high-contrast preference -----------------------------------------
+   Tailwind's arbitrary hex utilities compile to class selectors, which sit in
+   the utilities layer and outrank these. The rule only needs to strengthen
+   borders and rings, so it targets the properties rather than the classes. */
+@media (prefers-contrast: more) {
+  .vq-app-surface {
+    --vq-hairline: rgba(255, 244, 205, 0.28);
+  }
+  .vq-app-surface :where(button, a, input, textarea, select) {
+    outline-offset: 2px;
+  }
+  .vq-app-surface :focus-visible {
+    outline: 3px solid #FFD77A !important;
+    outline-offset: 2px;
+  }
+  .vq-app-surface [class*="border-white/"] {
+    border-color: rgba(255, 244, 205, 0.3) !important;
+  }
+}
+
+/* Forced colours mode: drop decorative gradients and noise so the OS palette
+   is not fighting tinted overlays. */
+@media (forced-colors: active) {
+  .vq-app-surface .bg-noise,
+  .vq-app-surface .vq-aura {
+    display: none !important;
+  }
+}
+
+/* Enlarged targets. WCAG 2.5.8 asks for 24x24 CSS pixels; appending invisible
+   padding keeps the visual size while growing the hit area. */
+.vq-hit-slop {
+  position: relative;
+}
+.vq-hit-slop::after {
+  content: "";
+  position: absolute;
+  inset: -0.5rem;
+}
+@media (pointer: coarse) {
+  .vq-hit-slop::after {
+    inset: -0.75rem;
+  }
 }

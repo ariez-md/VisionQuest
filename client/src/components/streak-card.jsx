@@ -64,7 +64,7 @@ function StreakTrail({ counts, today }) {
           <div key={day.iso} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
             <span
               className={cn(
-                "text-[0.625rem] font-semibold uppercase tracking-[0.08em]",
+                "text-[0.75rem] font-semibold uppercase tracking-[0.08em]",
                 day.today ? "text-[#E9C46A]" : "text-[#8F8574]"
               )}
             >
@@ -79,7 +79,7 @@ function StreakTrail({ counts, today }) {
                 "grid aspect-square w-full place-items-center rounded-[0.55rem] border transition-colors",
                 active
                   ? "vq-streak-lit border-[#E9B84A]/40 bg-[linear-gradient(180deg,#F2CE69,#C89519)] text-[#241804] shadow-[0_6px_16px_-8px_rgba(233,184,74,0.8)]"
-                  : "border-white/[0.06] bg-white/[0.035] text-[#6E6555]",
+                  : "border-white/[0.06] bg-white/[0.035] text-[#9A8F7B]",
                 day.today && "ring-1 ring-[#F7DA91]/80 ring-offset-2 ring-offset-[#100B05]"
               )}
             >
@@ -123,7 +123,7 @@ export function StreakCard({ counts, streak, today, onOpen }) {
         <div className="min-w-0 flex-1">
           <h2
             id="streak-heading"
-            className="text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-[#CFC2AA]"
+            className="text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-[#CFC2AA]"
           >
             Current streak
           </h2>
@@ -131,19 +131,19 @@ export function StreakCard({ counts, streak, today, onOpen }) {
             <span className="text-[2rem] font-semibold tracking-[-0.045em] text-[#F7EFDD]">
               {streak.current}
             </span>
-            <span className="text-[0.8rem] font-medium text-[#B9A98B]">
+            <span className="text-[0.875rem] font-medium text-[#B9A98B]">
               {streak.current === 1 ? "day" : "days"}
             </span>
           </p>
         </div>
 
         <div className="shrink-0 text-right">
-          <p className="text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-[#8B8170]">
+          <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-[#8B8170]">
             Best
           </p>
           <p className="mt-1 text-[1.05rem] font-semibold tracking-[-0.02em] text-[#F3EBD9]">
             {streak.longest}
-            <span className="ml-0.5 text-[0.75rem] font-medium text-[#8B8170]">d</span>
+            <span className="ml-0.5 text-[0.8125rem] font-medium text-[#8B8170]">d</span>
           </p>
         </div>
       </div>
@@ -154,16 +154,16 @@ export function StreakCard({ counts, streak, today, onOpen }) {
 
       <div className="relative mt-3 flex items-center justify-between gap-3 border-t border-white/[0.06] pt-2.5">
         {milestone.next ? (
-          <p className="text-left text-[0.6875rem] font-semibold leading-snug text-[#C9A85B]">
+          <p className="text-left text-[0.75rem] font-semibold leading-snug text-[#C9A85B]">
             {milestone.remaining}d to {milestone.next.name}
           </p>
         ) : (
-          <p className="flex items-center gap-1 text-left text-[0.6875rem] font-semibold text-[#E9C46A]">
+          <p className="flex items-center gap-1 text-left text-[0.75rem] font-semibold text-[#E9C46A]">
             <Trophy className="size-3" aria-hidden />
             Legend
           </p>
         )}
-        <span className="inline-flex shrink-0 items-center gap-0.5 text-[0.6875rem] font-semibold text-[#8B8170] transition-colors group-hover:text-[#C9A85B]">
+        <span className="inline-flex shrink-0 items-center gap-0.5 text-[0.75rem] font-semibold text-[#8B8170] transition-colors group-hover:text-[#C9A85B]">
           Details
           <ChevronRight className="size-3" strokeWidth={2} aria-hidden />
         </span>
@@ -174,7 +174,7 @@ export function StreakCard({ counts, streak, today, onOpen }) {
         onClick={onOpen}
         aria-haspopup="dialog"
         aria-label={`View streak details: ${streak.current} day${streak.current === 1 ? "" : "s"} current streak, ${streak.longest} day${streak.longest === 1 ? "" : "s"} best`}
-        className="absolute inset-0 z-20 rounded-[1.6rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E9B84A]/50"
+        className="absolute inset-0 z-20 rounded-[1.6rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E9B84A]/60"
       />
     </section>
   );
@@ -193,7 +193,7 @@ export function StreakHeatmap({ counts, today }) {
           <span
             key={`${label}-${index}`}
             aria-hidden
-            className="pb-0.5 text-center text-[0.625rem] font-semibold uppercase tracking-[0.08em] text-[#8F8574]"
+            className="pb-0.5 text-center text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-[#8F8574]"
           >
             {label}
           </span>
@@ -222,7 +222,7 @@ export function StreakHeatmap({ counts, today }) {
         })}
       </div>
 
-      <p className="mt-3 text-[0.75rem] text-[#8B8170]">
+      <p className="mt-3 text-[0.8125rem] text-[#8B8170]">
         {activeDays} active {activeDays === 1 ? "day" : "days"} in the last 4 weeks
       </p>
     </div>
@@ -236,10 +236,10 @@ export function StreakMilestoneProgress({ current }) {
   return (
     <div className="mt-5 border-t border-white/[0.06] pt-4">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-[#8B8170]">
+        <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-[#8B8170]">
           Next milestone
         </p>
-        <p className="text-right text-[0.72rem] font-semibold text-[#D8C49A]">
+        <p className="text-right text-[0.8125rem] font-semibold text-[#D8C49A]">
           {milestone.next
             ? `${milestone.next.name} · in ${milestone.remaining} ${milestone.remaining === 1 ? "day" : "days"}`
             : "All milestones cleared"}

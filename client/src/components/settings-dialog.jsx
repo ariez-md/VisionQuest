@@ -1,4 +1,4 @@
-import { Award, Bell, Waves } from "lucide-react";
+import { Award, Bell, Eye, Waves } from "lucide-react";
 
 import {
   Dialog,
@@ -15,6 +15,12 @@ import { useApp } from "@/context/app-context";
 import { cn } from "@/lib/utils";
 
 const SETTINGS = [
+  {
+    key: "comfort",
+    icon: Eye,
+    label: "Comfortable reading",
+    description: "Larger body text and more line spacing.",
+  },
   {
     key: "notificationDot",
     icon: Bell,
@@ -35,13 +41,15 @@ const SETTINGS = [
   },
 ];
 
-function Toggle({ checked, onChange, label }) {
+function Toggle({ checked, onChange, label, labelledBy, describedBy }) {
   return (
     <button
       type="button"
       role="switch"
       aria-checked={checked}
-      aria-label={label}
+      aria-label={labelledBy ? undefined : label}
+      aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
       onClick={() => onChange(!checked)}
       className="grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0A06]"
     >
@@ -104,10 +112,16 @@ export default function SettingsDialog({ open, onOpenChange }) {
                 </span>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-[0.86rem] font-medium text-[#EDE2CE]">
+                  <p
+                    id={`${key}-label`}
+                    className="text-[0.9375rem] font-medium text-[#EDE2CE]"
+                  >
                     {label}
                   </p>
-                  <p className="mt-0.5 text-[0.72rem] leading-snug text-[#8F8574]">
+                  <p
+                    id={`${key}-description`}
+                    className="mt-0.5 text-[0.8125rem] leading-snug text-[#8F8574]"
+                  >
                     {description}
                   </p>
                 </div>
@@ -115,6 +129,8 @@ export default function SettingsDialog({ open, onOpenChange }) {
                 <Toggle
                   checked={checked}
                   label={label}
+                  labelledBy={`${key}-label`}
+                  describedBy={`${key}-description`}
                   onChange={(next) => updatePreferences({ [key]: next })}
                 />
               </div>

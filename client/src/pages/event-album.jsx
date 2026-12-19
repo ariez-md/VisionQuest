@@ -140,7 +140,7 @@ export default function EventAlbum() {
           type="button"
           onClick={() => navigate("/events")}
           aria-label="Back to events"
-          className="grid size-11 shrink-0 place-items-center rounded-full bg-[#F6EEDC]/[0.07] text-[#F6EEDC] transition-colors hover:bg-[#F6EEDC]/[0.11] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/50"
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-[#F6EEDC]/[0.07] text-[#F6EEDC] transition-colors hover:bg-[#F6EEDC]/[0.11] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
         >
           <ArrowLeft className="size-[21px]" strokeWidth={2} />
         </button>
@@ -151,7 +151,7 @@ export default function EventAlbum() {
               ref={collageTriggerRef}
               type="button"
               onClick={() => setCollageOpen(true)}
-              className="inline-flex h-11 items-center gap-2 rounded-full border border-[#E9B84A]/30 bg-[#E9B84A]/[0.08] px-4 text-[0.8125rem] font-semibold text-[#EBCB86] transition-colors hover:bg-[#E9B84A]/[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-[#E9B84A]/30 bg-[#E9B84A]/[0.08] px-4 text-[0.875rem] font-semibold text-[#EBCB86] transition-colors hover:bg-[#E9B84A]/[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
             >
               <LayoutGrid className="size-[15px]" strokeWidth={2} />
               Collage
@@ -162,7 +162,7 @@ export default function EventAlbum() {
             onClick={openPicker}
             disabled={busy > 0 || photos.length >= 80}
             aria-label="Add photos"
-            className="grid size-11 place-items-center rounded-full bg-[#F6EEDC]/[0.07] text-[#F6EEDC] transition-colors hover:bg-[#F6EEDC]/[0.11] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45"
+            className="grid size-11 place-items-center rounded-full bg-[#F6EEDC]/[0.07] text-[#F6EEDC] transition-colors hover:bg-[#F6EEDC]/[0.11] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
           >
             {busy > 0 ? (
               <Loader2 className="size-5 animate-spin" strokeWidth={1.8} />
@@ -205,7 +205,7 @@ export default function EventAlbum() {
             className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,5,2,0.1)_30%,rgba(8,5,2,0.86)_100%)]"
           />
           <div className="absolute inset-x-0 bottom-0 px-5 pb-6 sm:px-6">
-            <p className="text-[0.63rem] font-semibold uppercase tracking-[0.2em] text-[#F1DCA4]/85">
+            <p className="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-[#F1DCA4]/85">
               {dates}
             </p>
             <h1 className="mt-1.5 text-[clamp(1.9rem,8vw,2.35rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[#FBF4E4]">
@@ -216,13 +216,13 @@ export default function EventAlbum() {
       ) : (
         <section className="mt-4 overflow-hidden rounded-[2rem] border border-white/[0.07] bg-[radial-gradient(120%_100%_at_15%_0%,rgba(233,184,74,0.16),transparent_55%),linear-gradient(165deg,#17110A,#0B0804)] px-6 pb-6 pt-6 md:grid md:grid-cols-[minmax(0,1fr)_18rem] md:items-center md:gap-10 md:p-8 lg:p-10">
           <div>
-            <p className="text-[0.63rem] font-semibold uppercase tracking-[0.2em] text-[#D9BB77]/85">
+            <p className="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-[#D9BB77]/85">
               {dates}
             </p>
             <h1 className="mt-2 text-[clamp(2rem,9vw,2.5rem)] font-semibold leading-[1.03] tracking-[-0.04em] text-[#FBF4E4]">
               {event.title}
             </h1>
-            <p className="mt-4 max-w-sm text-[0.82rem] leading-6 text-[#9A8F7B]">
+            <p className="mt-4 max-w-sm text-[0.9375rem] leading-6 text-[#9A8F7B]">
               Photos stay with this event, so the day is easy to find again.
             </p>
           </div>
@@ -231,7 +231,7 @@ export default function EventAlbum() {
             type="button"
             onClick={openPicker}
             disabled={busy > 0}
-            className="mt-8 flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 rounded-[1.35rem] border border-dashed border-[#E9B84A]/25 bg-white/[0.015] text-[#D9C6A0] transition-colors hover:border-[#E9B84A]/40 hover:bg-[#E9B84A]/[0.04] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40 md:mt-0 md:aspect-square"
+            className="mt-8 flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 rounded-[1.35rem] border border-dashed border-[#E9B84A]/25 bg-white/[0.015] text-[#D9C6A0] transition-colors hover:border-[#E9B84A]/40 hover:bg-[#E9B84A]/[0.04] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60 md:mt-0 md:aspect-square"
           >
             <span className="grid size-14 place-items-center rounded-full bg-[#E9B84A]/10 text-[#E9C46A]">
               {busy > 0 ? (
@@ -240,7 +240,7 @@ export default function EventAlbum() {
                 <ImagePlus className="size-6" strokeWidth={1.6} />
               )}
             </span>
-            <span className="text-[0.78rem] font-medium tracking-[-0.01em]">
+            <span className="text-[0.875rem] font-medium tracking-[-0.01em]">
               {busy > 0 ? "Adding photos" : "Add photos"}
             </span>
           </button>
@@ -252,14 +252,14 @@ export default function EventAlbum() {
           type="button"
           onClick={openPicker}
           disabled={busy > 0 || photos.length >= 80}
-          className="mt-2.5 flex h-24 w-full items-center justify-center gap-2 rounded-[1rem] border border-dashed border-[#E9B84A]/25 text-[#CDB78B] transition-colors hover:border-[#E9B84A]/40 hover:bg-[#E9B84A]/[0.04] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40"
+          className="mt-2.5 flex h-24 w-full items-center justify-center gap-2 rounded-[1rem] border border-dashed border-[#E9B84A]/25 text-[#CDB78B] transition-colors hover:border-[#E9B84A]/40 hover:bg-[#E9B84A]/[0.04] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
         >
           {busy > 0 ? (
             <Loader2 className="size-4 animate-spin" strokeWidth={1.8} />
           ) : (
             <ImagePlus className="size-4" strokeWidth={1.8} />
           )}
-          <span className="text-[0.75rem] font-medium">Add photos</span>
+          <span className="text-[0.8125rem] font-medium">Add photos</span>
         </button>
       )}
 
@@ -276,7 +276,7 @@ export default function EventAlbum() {
                   setViewerId(photo.id);
                 }}
                 aria-label={`Open photo ${photoIndex + 1} of ${photos.length} from ${event.title}`}
-                className="mb-2 block w-full break-inside-avoid overflow-hidden rounded-[1rem] bg-[#120D08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/50"
+                className="mb-2 block w-full break-inside-avoid overflow-hidden rounded-[1rem] bg-[#120D08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
                 style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
               >
                 <img
@@ -295,7 +295,7 @@ export default function EventAlbum() {
             onClick={openPicker}
             disabled={busy > 0 || photos.length >= 80}
             aria-label="Add photos"
-            className="mb-2 grid aspect-square w-full break-inside-avoid place-items-center rounded-[1rem] border border-dashed border-[#E9B84A]/25 text-[#CDB78B] transition-colors hover:border-[#E9B84A]/40 hover:bg-[#E9B84A]/[0.04] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40"
+            className="mb-2 grid aspect-square w-full break-inside-avoid place-items-center rounded-[1rem] border border-dashed border-[#E9B84A]/25 text-[#CDB78B] transition-colors hover:border-[#E9B84A]/40 hover:bg-[#E9B84A]/[0.04] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
           >
             {busy > 0 ? (
               <Loader2 className="size-5 animate-spin" strokeWidth={1.8} />
@@ -346,7 +346,7 @@ export default function EventAlbum() {
                 type="button"
                 onClick={() => setViewerId(null)}
                 aria-label="Close photo"
-                className="grid size-11 place-items-center rounded-full bg-white/[0.06] text-[#F2E8D6] transition-colors hover:bg-white/[0.11] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45"
+                className="grid size-11 place-items-center rounded-full bg-white/[0.06] text-[#F2E8D6] transition-colors hover:bg-white/[0.11] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
               >
                 <X className="size-5" strokeWidth={1.8} />
               </button>
@@ -357,7 +357,7 @@ export default function EventAlbum() {
                   type="button"
                   onClick={() => setConfirmDelete(true)}
                   aria-label="Delete photo"
-                  className="grid size-11 place-items-center rounded-full text-[#D8CDB6] transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45"
+                  className="grid size-11 place-items-center rounded-full text-[#D8CDB6] transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
                 >
                   <Trash2 className="size-5" strokeWidth={1.8} />
                 </button>
@@ -378,7 +378,7 @@ export default function EventAlbum() {
                     type="button"
                     onClick={() => step(-1)}
                     aria-label="Previous photo"
-                    className="absolute left-2 grid size-10 place-items-center rounded-full bg-black/35 text-white/80 backdrop-blur transition-colors hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45"
+                    className="absolute left-2 grid size-10 place-items-center rounded-full bg-black/35 text-white/80 backdrop-blur transition-colors hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
                   >
                     <ChevronLeft className="size-5" strokeWidth={2} />
                   </button>
@@ -386,7 +386,7 @@ export default function EventAlbum() {
                     type="button"
                     onClick={() => step(1)}
                     aria-label="Next photo"
-                    className="absolute right-2 grid size-10 place-items-center rounded-full bg-black/35 text-white/80 backdrop-blur transition-colors hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45"
+                    className="absolute right-2 grid size-10 place-items-center rounded-full bg-black/35 text-white/80 backdrop-blur transition-colors hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
                   >
                     <ChevronRight className="size-5" strokeWidth={2} />
                   </button>
@@ -414,7 +414,7 @@ export default function EventAlbum() {
                   </p>
                   <p
                     id="delete-photo-description"
-                    className="mt-1 text-[0.8125rem] leading-relaxed text-[#948875]"
+                    className="mt-1 text-[0.875rem] leading-relaxed text-[#948875]"
                   >
                     This cannot be undone.
                   </p>
@@ -423,7 +423,7 @@ export default function EventAlbum() {
                       ref={confirmCancelRef}
                       type="button"
                       onClick={cancelDeleteConfirm}
-                      className="h-11 flex-1 rounded-full border border-white/[0.1] text-[0.78rem] font-semibold text-[#D8CDB6] transition-colors hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/40"
+                      className="h-11 flex-1 rounded-full border border-white/[0.1] text-[0.875rem] font-semibold text-[#D8CDB6] transition-colors hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
                     >
                       Cancel
                     </button>
@@ -431,7 +431,7 @@ export default function EventAlbum() {
                       ref={confirmDeleteRef}
                       type="button"
                       onClick={handleDeletePhoto}
-                      className="h-11 flex-1 rounded-full bg-[#E7A08E] text-[0.78rem] font-semibold text-[#1C0F09] transition-colors hover:bg-[#EFAF9E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7A08E]/50"
+                      className="h-11 flex-1 rounded-full bg-[#E7A08E] text-[0.875rem] font-semibold text-[#1C0F09] transition-colors hover:bg-[#EFAF9E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7A08E]/50"
                     >
                       Delete
                     </button>

@@ -98,7 +98,7 @@ export default function EventCollage({ event, photos, onClose, returnFocusRef })
           type="button"
           onClick={closeDialog}
           aria-label="Close collage"
-          className="grid size-11 place-items-center rounded-full bg-white/[0.06] text-[#E9DFCC] transition-colors hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45"
+          className="grid size-11 place-items-center rounded-full bg-white/[0.06] text-[#E9DFCC] transition-colors hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
         >
           <X className="size-5" strokeWidth={1.8} />
         </button>
@@ -107,7 +107,7 @@ export default function EventCollage({ event, photos, onClose, returnFocusRef })
           onClick={handleSave}
           disabled={!ready || saving}
           aria-label="Save collage"
-          className="grid size-11 place-items-center rounded-full bg-[#E9B84A] text-[#171006] transition-[transform,opacity] duration-200 hover:scale-[1.03] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45"
+          className="grid size-11 place-items-center rounded-full bg-[#E9B84A] text-[#171006] transition-[transform,opacity] duration-200 hover:scale-[1.03] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
         >
           {saving ? (
             <Loader2 className="size-5 animate-spin" strokeWidth={2} />
@@ -133,7 +133,7 @@ export default function EventCollage({ event, photos, onClose, returnFocusRef })
           </div>
         )}
         {failed && (
-          <p className="text-[0.78rem] text-[#9D907B]">Couldn't build the collage.</p>
+          <p className="text-[0.875rem] text-[#9D907B]">Couldn't build the collage.</p>
         )}
       </div>
     </dialog>

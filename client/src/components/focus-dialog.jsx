@@ -88,7 +88,7 @@ function TimeField({ unit, label, value, max, disabled, onChange }) {
       />
       <span
         aria-hidden
-        className="text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-[#8F8574]"
+        className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-[#8F8574]"
       >
         {unit}
       </span>
@@ -195,7 +195,7 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
         showCloseButton={false}
         className={cn(
           dialogShellClass,
-          "max-h-[calc(100svh-2rem)] overflow-y-auto overscroll-contain sm:max-w-[23.5rem]"
+          "vq-scroll max-h-[calc(100svh-2rem)] overflow-y-auto overscroll-contain sm:max-w-[23.5rem]"
         )}
       >
         <DialogBackdrop />
@@ -225,9 +225,9 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
             <p className="text-[1.15rem] font-semibold leading-snug tracking-[-0.02em] text-[#F3EBD9]">
               {task?.title}
             </p>
-            <p className="mt-1 text-[0.72rem] text-[#8F8574]">
+            <p className="mt-1 text-[0.8125rem] text-[#8F8574]">
               {FREQUENCY_LABEL[task?.frequency] || "Daily"}
-              <span className="text-[#6E6555]"> · </span>
+              <span className="text-[#9A8F7B]"> · </span>
               +{task?.xpReward ?? 0} XP
             </p>
           </div>
@@ -276,7 +276,7 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
               >
                 {formatClock(remaining)}
               </span>
-              <span className="mt-2 block text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-[#8F8574]">
+              <span className="mt-2 block text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-[#8F8574]">
                 {duration === 0
                   ? "Set time"
                   : finished
@@ -299,7 +299,7 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
                   disabled={running}
                   aria-pressed={active}
                   className={cn(
-                    "h-8 rounded-full border px-3 text-[0.68rem] font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40 disabled:cursor-not-allowed disabled:opacity-45",
+                    "h-8 rounded-full border px-3 text-[0.75rem] font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40 disabled:cursor-not-allowed disabled:opacity-45",
                     active
                       ? "border-[#E9B84A]/45 bg-[#E9B84A]/10 text-[#E9C46A]"
                       : "border-white/[0.08] text-[#8F8574] hover:border-white/20 hover:text-[#D8CDB6]"
@@ -316,7 +316,7 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
               disabled={running}
               aria-pressed={customOpen}
               className={cn(
-                "h-8 rounded-full border px-3 text-[0.68rem] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40 disabled:cursor-not-allowed disabled:opacity-45",
+                "h-8 rounded-full border px-3 text-[0.75rem] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40 disabled:cursor-not-allowed disabled:opacity-45",
                 customOpen
                   ? "border-[#E9B84A]/45 bg-[#E9B84A]/10 text-[#E9C46A]"
                   : "border-white/[0.08] text-[#8F8574] hover:border-white/20 hover:text-[#D8CDB6]"
@@ -341,7 +341,7 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
                   disabled={running}
                   onChange={(value) => updateCustom("hours", value)}
                 />
-                <span aria-hidden className="text-[0.9rem] text-[#6E6555]">
+                <span aria-hidden className="text-[0.9rem] text-[#9A8F7B]">
                   :
                 </span>
                 <TimeField
@@ -352,7 +352,7 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
                   disabled={running}
                   onChange={(value) => updateCustom("minutes", value)}
                 />
-                <span aria-hidden className="text-[0.9rem] text-[#6E6555]">
+                <span aria-hidden className="text-[0.9rem] text-[#9A8F7B]">
                   :
                 </span>
                 <TimeField
@@ -373,7 +373,7 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
               onClick={toggleTimer}
               disabled={finished}
               className={cn(
-                "flex h-11 flex-1 items-center justify-center gap-2 rounded-full text-[0.86rem] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40 disabled:cursor-not-allowed disabled:opacity-45",
+                "flex h-11 flex-1 items-center justify-center gap-2 rounded-full text-[0.9375rem] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40 disabled:cursor-not-allowed disabled:opacity-45",
                 running
                   ? "border border-white/10 text-[#D8CDB6] hover:border-white/20 hover:bg-white/[0.04]"
                   : "vq-gold-button"

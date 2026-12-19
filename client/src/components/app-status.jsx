@@ -75,7 +75,7 @@ export function AppErrorScreen({
               {retryLabel}
             </button>
           )}
-          <p className="mt-5 text-[0.75rem] leading-relaxed text-[#8F8574]">
+          <p className="mt-5 text-[0.8125rem] leading-relaxed text-[#8F8574]">
             If this keeps happening, reload the page.
           </p>
         </div>

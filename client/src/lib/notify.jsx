@@ -29,11 +29,11 @@ export function notify({
           <Icon className="size-[15px]" strokeWidth={2} aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[0.82rem] font-semibold leading-snug tracking-[-0.005em] text-[#F4EAD8]">
+          <p className="text-[0.9375rem] font-semibold leading-snug tracking-[-0.005em] text-[#F4EAD8]">
             {title}
           </p>
           {description && (
-            <p className="mt-0.5 line-clamp-2 text-[0.72rem] leading-relaxed text-[#978C79]">
+            <p className="mt-0.5 line-clamp-2 text-[0.8125rem] leading-relaxed text-[#978C79]">
               {description}
             </p>
           )}
@@ -45,7 +45,7 @@ export function notify({
               action.onClick();
               toast.dismiss(id);
             }}
-            className="shrink-0 self-center rounded-full px-2 py-1 text-[0.7rem] font-semibold text-[#E9C46A] transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/45"
+            className="shrink-0 self-center rounded-full px-2 py-1 text-[0.8125rem] font-semibold text-[#E9C46A] transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
           >
             {action.label}
           </button>

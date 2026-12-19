@@ -80,7 +80,7 @@ export default function NotFound() {
       <main className="relative z-10 grid min-h-svh place-items-center px-6 py-16">
         <div className="w-full max-w-md text-center">
           <p
-            className="vq-rise text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#9A8248]"
+            className="vq-rise text-[0.8125rem] font-semibold uppercase tracking-[0.18em] text-[#9A8248]"
             style={{ animationDelay: "40ms" }}
           >
             Error 404

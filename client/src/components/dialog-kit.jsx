@@ -34,7 +34,7 @@ export function DialogHeaderBlock({ eyebrow, title, description }) {
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           {eyebrow && (
-            <p className="flex items-center gap-2 text-[0.625rem] font-semibold uppercase tracking-[0.3em] text-[#C6A45E]">
+            <p className="flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.3em] text-[#C6A45E]">
               <span aria-hidden className="size-[5px] rotate-45 bg-[#C6A45E]/80" />
               {eyebrow}
             </p>
@@ -50,7 +50,7 @@ export function DialogHeaderBlock({ eyebrow, title, description }) {
           </DialogTitle>
 
           {description && (
-            <DialogDescription className="mt-1.5 text-[0.82rem] leading-relaxed text-[#958A77]">
+            <DialogDescription className="mt-1.5 text-[0.9375rem] leading-relaxed text-[#958A77]">
               {description}
             </DialogDescription>
           )}
@@ -77,7 +77,7 @@ export function DialogHeaderBlock({ eyebrow, title, description }) {
 }
 
 export const fieldLabelClass =
-  "mb-2 flex items-baseline gap-1.5 text-[0.63rem] font-semibold uppercase tracking-[0.18em] text-[#8F8574]";
+  "mb-2 flex items-baseline gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-[#8F8574]";
 
 export function FieldLabel({ htmlFor, children, optional = false }) {
   const Tag = htmlFor ? "label" : "span";
@@ -86,7 +86,7 @@ export function FieldLabel({ htmlFor, children, optional = false }) {
     <Tag htmlFor={htmlFor} className={fieldLabelClass}>
       {children}
       {optional && (
-        <span className="text-[0.6875rem] font-normal normal-case tracking-normal text-[#8F8574]">
+        <span className="text-[0.75rem] font-normal normal-case tracking-normal text-[#8F8574]">
           optional
         </span>
       )}
@@ -101,7 +101,7 @@ export function FormError({ id, children }) {
     <p
       id={id}
       role="alert"
-      className="mt-2 flex items-center gap-2 rounded-xl border border-[#E9A28C]/25 bg-[#E9A28C]/[0.06] px-3 py-2 text-[0.78rem] text-[#E9A28C]"
+      className="mt-2 flex items-center gap-2 rounded-xl border border-[#E9A28C]/25 bg-[#E9A28C]/[0.06] px-3 py-2 text-[0.875rem] text-[#E9A28C]"
     >
       <CircleAlert className="size-3.5 shrink-0" strokeWidth={2} />
       {children}

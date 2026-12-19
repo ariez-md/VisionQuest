@@ -128,7 +128,7 @@ export default function WeeklyReviewDialog({
         showCloseButton={false}
         className={cn(
           dialogShellClass,
-          "max-h-[calc(100svh-2rem)] overflow-y-auto overscroll-contain sm:max-w-[24.5rem]"
+          "vq-scroll max-h-[calc(100svh-2rem)] overflow-y-auto overscroll-contain sm:max-w-[24.5rem]"
         )}
       >
         <DialogBackdrop />
@@ -153,7 +153,7 @@ export default function WeeklyReviewDialog({
                       </span>
                     )}
                   </p>
-                  <p className="mt-1.5 text-[0.76rem] text-[#9A8F7B]">
+                  <p className="mt-1.5 text-[0.8125rem] text-[#9A8F7B]">
                     quests completed
                   </p>
                 </div>
@@ -162,7 +162,7 @@ export default function WeeklyReviewDialog({
                   <p className="text-[1.15rem] font-semibold text-[#E9C46A]">
                     {data.weekXP} XP
                   </p>
-                  <p className="mt-0.5 text-[0.75rem] text-[#8F8574]">
+                  <p className="mt-0.5 text-[0.8125rem] text-[#8F8574]">
                     earned this week
                   </p>
                 </div>
@@ -205,7 +205,7 @@ export default function WeeklyReviewDialog({
                     </div>
                     <span
                       className={cn(
-                        "text-[0.6875rem] font-semibold uppercase tracking-[0.06em]",
+                        "text-[0.75rem] font-semibold uppercase tracking-[0.06em]",
                         day.today
                           ? "text-[#E9C46A]"
                           : day.future
@@ -222,19 +222,19 @@ export default function WeeklyReviewDialog({
 
             <div className="mt-3 grid grid-cols-2 gap-2">
               <div className="rounded-[1.15rem] border border-white/[0.06] bg-[#0A0704]/70 px-3.5 py-3">
-                <p className="text-[0.625rem] font-semibold uppercase tracking-[0.15em] text-[#8F8574]">
+                <p className="text-[0.75rem] font-semibold uppercase tracking-[0.15em] text-[#8F8574]">
                   Active days
                 </p>
                 <p className="mt-1.5 flex items-baseline gap-1">
                   <span className="text-[1.6rem] font-semibold leading-none text-[#F3EBD9]">
                     {data.activeDays}
                   </span>
-                  <span className="text-[0.75rem] text-[#8F8574]">/ 7</span>
+                  <span className="text-[0.8125rem] text-[#8F8574]">/ 7</span>
                 </p>
               </div>
 
               <div className="rounded-[1.15rem] border border-white/[0.06] bg-[#0A0704]/70 px-3.5 py-3">
-                <p className="text-[0.625rem] font-semibold uppercase tracking-[0.15em] text-[#8F8574]">
+                <p className="text-[0.75rem] font-semibold uppercase tracking-[0.15em] text-[#8F8574]">
                   Momentum
                 </p>
                 {data.previousCompleted > 0 ? (
@@ -252,23 +252,23 @@ export default function WeeklyReviewDialog({
                       {delta > 0 ? "+" : ""}
                       {delta}
                     </span>
-                    <span className="text-[0.75rem] text-[#8F8574]">
+                    <span className="text-[0.8125rem] text-[#8F8574]">
                       vs last week
                     </span>
                   </p>
                 ) : (
-                  <p className="mt-2 text-[0.82rem] text-[#9A8F7B]">First week</p>
+                  <p className="mt-2 text-[0.9375rem] text-[#9A8F7B]">First week</p>
                 )}
               </div>
             </div>
 
             <section className="mt-5">
               <div className="flex items-center justify-between gap-4">
-                <h3 className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#8F8574]">
+                <h3 className="text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-[#8F8574]">
                   Kept in motion
                 </h3>
                 {data.bestDay?.completed > 0 && (
-                  <p className="flex items-center gap-1 text-[0.75rem] text-[#9A8F7B]">
+                  <p className="flex items-center gap-1 text-[0.8125rem] text-[#9A8F7B]">
                     Best: {data.bestDay.weekdayName} · {data.bestDay.completed}
                   </p>
                 )}
@@ -287,14 +287,14 @@ export default function WeeklyReviewDialog({
                       <span className="min-w-0 flex-1 truncate text-[#E4DAC6]">
                         {task.title}
                       </span>
-                      <span className="shrink-0 text-[0.75rem] tabular-nums text-[#9A8F7B]">
+                      <span className="shrink-0 text-[0.8125rem] tabular-nums text-[#9A8F7B]">
                         {count}×
                       </span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="mt-2.5 rounded-xl border border-dashed border-white/[0.08] px-3.5 py-3 text-[0.75rem] leading-relaxed text-[#8F8574]">
+                <p className="mt-2.5 rounded-xl border border-dashed border-white/[0.08] px-3.5 py-3 text-[0.8125rem] leading-relaxed text-[#8F8574]">
                   No completions recorded this week.
                 </p>
               )}
@@ -302,7 +302,7 @@ export default function WeeklyReviewDialog({
 
             {data.upcomingEvents.length > 0 && (
               <section className="mt-5">
-                <h3 className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#8F8574]">
+                <h3 className="text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-[#8F8574]">
                   Coming up
                 </h3>
                 <div className="mt-2.5 space-y-2">
@@ -319,10 +319,10 @@ export default function WeeklyReviewDialog({
                         className="rounded-xl border border-white/[0.06] bg-[#0A0704]/60 px-3.5 py-2.5"
                       >
                         <div className="flex items-center justify-between gap-3">
-                          <p className="min-w-0 truncate text-[0.78rem] font-medium text-[#E4DAC6]">
+                          <p className="min-w-0 truncate text-[0.875rem] font-medium text-[#E4DAC6]">
                             {event.title}
                           </p>
-                          <span className="shrink-0 text-[0.75rem] tabular-nums text-[#9A8F7B]">
+                          <span className="shrink-0 text-[0.8125rem] tabular-nums text-[#9A8F7B]">
                             {items.length ? `${done}/${items.length}` : "—"}
                           </span>
                         </div>

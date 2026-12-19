@@ -177,7 +177,7 @@ export default function DateField({
         aria-describedby={describedBy}
         onClick={() => setOpen((current) => !current)}
         className={cn(
-          "flex h-12 w-full items-center gap-3 rounded-2xl border bg-[#0B0804]/70 px-4 text-left shadow-[inset_0_1px_0_rgba(255,244,205,0.04)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/25",
+          "flex h-12 w-full items-center gap-3 rounded-2xl border bg-[#0B0804]/70 px-4 text-left shadow-[inset_0_1px_0_rgba(255,244,205,0.04)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60",
           open
             ? "border-[#E9B84A]/45 bg-[#0B0804]"
             : "border-white/[0.08] hover:border-white/15"
@@ -222,7 +222,7 @@ export default function DateField({
               <ChevronLeft className="size-4" strokeWidth={2} />
             </button>
 
-            <p className="text-[0.78rem] font-medium tracking-wide text-[#E9DDC6]">
+            <p className="text-[0.875rem] font-medium tracking-wide text-[#E9DDC6]">
               {MONTHS[view.month]}{" "}
               <span className="text-[#8F8574]">{view.year}</span>
             </p>
@@ -241,7 +241,7 @@ export default function DateField({
             {WEEKDAYS.map((weekday, index) => (
               <span
                 key={`${weekday}-${index}`}
-                className="grid h-6 place-items-center text-[0.625rem] font-semibold uppercase tracking-[0.08em] text-[#8F8574]"
+                className="grid h-6 place-items-center text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-[#8F8574]"
               >
                 {weekday}
               </span>
@@ -262,7 +262,7 @@ export default function DateField({
                   aria-label={day.label}
                   aria-pressed={selected}
                   className={cn(
-                    "grid aspect-square w-full place-items-center rounded-[0.7rem] text-[0.8rem] tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/50",
+                    "grid aspect-square w-full place-items-center rounded-[0.7rem] text-[0.875rem] tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/50",
                     selected
                       ? "bg-[linear-gradient(180deg,#F7DC97_0%,#E3B446_55%,#C9941D_100%)] font-semibold text-[#241804] shadow-[0_6px_16px_-8px_rgba(233,184,74,0.85)]"
                       : disabled
@@ -285,7 +285,7 @@ export default function DateField({
             <button
               type="button"
               onClick={() => select(today)}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 text-[0.68rem] font-semibold text-[#C9A85B] transition-colors hover:text-[#F1CE79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 text-[0.75rem] font-semibold text-[#C9A85B] transition-colors hover:text-[#F1CE79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40"
             >
               Today
             </button>
@@ -294,7 +294,7 @@ export default function DateField({
               <button
                 type="button"
                 onClick={() => select("")}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 text-[0.68rem] font-medium text-[#8F8574] transition-colors hover:text-[#E9A28C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 text-[0.75rem] font-medium text-[#8F8574] transition-colors hover:text-[#E9A28C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/40"
               >
                 Clear
               </button>
