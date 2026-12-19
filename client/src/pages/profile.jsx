@@ -547,7 +547,7 @@ export default function Profile() {
               Tap a badge for details.
             </p>
           </div>
-          <p className="rounded-full border border-[#E9B84A]/20 bg-[#E9B84A]/[0.06] px-2.5 py-1 text-[0.8125rem] font-medium tabular-nums text-[#9D927E]">
+          <p className="shrink-0 whitespace-nowrap rounded-full border border-[#E9B84A]/20 bg-[#E9B84A]/[0.06] px-2.5 py-1 text-[0.8125rem] font-medium tabular-nums text-[#9D927E]">
             <span className="text-[#E9C46A]">{badgeCount}</span> of {BADGES.length}
           </p>
         </div>
@@ -567,7 +567,7 @@ export default function Profile() {
               Items your runner picks up on quests.
             </p>
           </div>
-          <p className="rounded-full border border-[#E9B84A]/20 bg-[#E9B84A]/[0.06] px-2.5 py-1 text-[0.8125rem] font-medium tabular-nums text-[#9D927E]">
+          <p className="shrink-0 whitespace-nowrap rounded-full border border-[#E9B84A]/20 bg-[#E9B84A]/[0.06] px-2.5 py-1 text-[0.8125rem] font-medium tabular-nums text-[#9D927E]">
             <span className="text-[#E9C46A]">{collectedTotal}</span> of {COLLECTIBLES.length}
           </p>
         </div>

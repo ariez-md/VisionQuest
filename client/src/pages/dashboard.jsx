@@ -488,7 +488,7 @@ export default function Dashboard() {
                       ? `View event: ${event.title}, ${doneItems} of ${totalItems} checklist items complete`
                       : "View event: " + event.title
                   }
-                  className="vq-event-card relative isolate flex h-[10.5rem] w-[42%] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[1.5rem] border border-[#E9B84A]/25 p-4 transition-colors hover:border-[#E9B84A]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60 md:h-44 md:w-auto md:min-w-0"
+                  className="vq-event-card relative isolate flex h-[10.5rem] w-[42%] shrink-0 snap-start flex-col justify-start overflow-hidden rounded-[1.5rem] border border-[#E9B84A]/25 px-4 pb-4 pt-[3.5rem] transition-colors hover:border-[#E9B84A]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60 md:h-44 md:w-auto md:min-w-0"
                 >
                   <EventCardTexture />
                   <span className="absolute left-4 top-4 z-10 rounded-full border border-[#E9B84A]/13 bg-[#E9B84A]/12 px-2.5 py-1 text-[0.8125rem] font-semibold text-[#E0B04A]">
@@ -501,34 +501,34 @@ export default function Dashboard() {
                     <p className="mt-0.5 truncate text-[0.875rem] text-[#948A78]">
                       {event.eventType || "Your event"}
                     </p>
-
-                    {totalItems > 0 && (
-                      <div className="mt-2">
-                        <div className="flex items-center gap-2">
-                          <span
-                            aria-hidden
-                            className="h-[2px] flex-1 overflow-hidden rounded-full bg-white/[0.1]"
-                          >
-                            <span
-                              className="block h-full rounded-full bg-[#E9B84A]/80"
-                              style={{ width: progress + "%" }}
-                            />
-                          </span>
-                          <span className="shrink-0 text-[0.75rem] font-medium tabular-nums text-[#B9A98B]">
-                            {doneItems}/{totalItems}
-                          </span>
-                        </div>
-                        {nextItem && (
-                          <p
-                            title={nextItem}
-                            className="mt-1.5 truncate text-[0.8125rem] leading-snug text-[#8B8170]"
-                          >
-                            Next: {nextItem}
-                          </p>
-                        )}
-                      </div>
-                    )}
                   </div>
+
+                  {totalItems > 0 && (
+                    <div className="relative z-10 mt-3">
+                      <div className="flex items-center gap-2">
+                        <span
+                          aria-hidden
+                          className="h-[2px] flex-1 overflow-hidden rounded-full bg-white/[0.1]"
+                        >
+                          <span
+                            className="block h-full rounded-full bg-[#E9B84A]/80"
+                            style={{ width: progress + "%" }}
+                          />
+                        </span>
+                        <span className="shrink-0 text-[0.75rem] font-medium tabular-nums text-[#B9A98B]">
+                          {doneItems}/{totalItems}
+                        </span>
+                      </div>
+                      {nextItem && (
+                        <p
+                          title={nextItem}
+                          className="mt-1.5 truncate text-[0.8125rem] leading-snug text-[#8B8170]"
+                        >
+                          Next: {nextItem}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </Link>
               );
             })
