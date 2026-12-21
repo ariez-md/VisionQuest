@@ -76,7 +76,7 @@ function LevelRing({ level, progress, xp }) {
         onBlur={() => setHovered(false)}
         aria-expanded={open}
         aria-controls="level-xp-progress"
-        aria-label={`Level ${level}: ${xpIntoLevel} of ${XP_PER_LEVEL} XP. ${remaining} XP to level ${level + 1}.`}
+        aria-label={`${level} Level: ${xpIntoLevel} of ${XP_PER_LEVEL} XP, ${remaining} XP to level ${level + 1}`}
         className="relative grid size-[5.5rem] cursor-pointer place-items-center rounded-full transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/60"
       >
         <div
@@ -117,7 +117,7 @@ function LevelRing({ level, progress, xp }) {
           </g>
         </svg>
         <div className="relative text-center">
-          <span className="block text-xl font-semibold leading-none text-[#F7EFDD]">{level}</span>
+          <span className="block text-xl font-semibold leading-none text-[#F7EFDD]">{level}</span>{" "}
           <span className="mt-1 block text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-[#E0AE3E]">
             Level
           </span>
@@ -484,27 +484,39 @@ export default function Dashboard() {
                   key={event.id}
                   to={"/events?event=" + encodeURIComponent(event.id)}
                   aria-label={
-                    totalItems
-                      ? `View event: ${event.title}, ${doneItems} of ${totalItems} checklist items complete`
-                      : "View event: " + event.title
+                    [
+                      label,
+                      event.title,
+                      event.eventType || "Event",
+                      totalItems ? `${doneItems}/${totalItems}` : "Open event",
+                      nextItem ? `Next: ${nextItem}` : null,
+                      totalItems
+                        ? totalItems === doneItems
+                          ? `All ${totalItems} checklist items complete`
+                          : `${doneItems} of ${totalItems} checklist items complete`
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(". ")
                   }
                   className="vq-event-card relative isolate flex h-[10.5rem] w-[42%] shrink-0 snap-start flex-col justify-start overflow-hidden rounded-[1.5rem] border border-[#E9B84A]/25 px-4 pb-4 pt-[3.5rem] transition-colors hover:border-[#E9B84A]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60 md:h-44 md:w-auto md:min-w-0"
                 >
                   <EventCardTexture />
                   <span className="absolute left-4 top-4 z-10 rounded-full border border-[#E9B84A]/13 bg-[#E9B84A]/12 px-2.5 py-1 text-[0.8125rem] font-semibold text-[#E0B04A]">
                     {label}
-                  </span>
+                  </span>{" "}
                   <div className="relative z-10">
                     <h3 className="line-clamp-2 text-[1.02rem] font-semibold leading-snug text-[#F6EEDC]">
                       {event.title}
-                    </h3>
+                    </h3>{" "}
                     <p className="mt-0.5 truncate text-[0.875rem] text-[#948A78]">
                       {event.eventType || "Your event"}
                     </p>
-                  </div>
+                  </div>{" "}
 
                   {totalItems > 0 && (
                     <div className="relative z-10 mt-3">
+                      {" "}
                       <div className="flex items-center gap-2">
                         <span
                           aria-hidden
@@ -518,7 +530,7 @@ export default function Dashboard() {
                         <span className="shrink-0 text-[0.75rem] font-medium tabular-nums text-[#B9A98B]">
                           {doneItems}/{totalItems}
                         </span>
-                      </div>
+                      </div>{" "}
                       {nextItem && (
                         <p
                           title={nextItem}

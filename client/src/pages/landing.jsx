@@ -99,7 +99,7 @@ export default function Landing() {
           style={{ animationDelay: "120ms" }}
         >
           <Wordmark
-            className="block text-[clamp(2.9rem,15.2vw,4.5rem)] leading-none"
+            className="block text-[min(14.6vw,4.5rem)] leading-none"
             glow={false}
           />
         </h1>

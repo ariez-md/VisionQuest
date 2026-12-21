@@ -220,8 +220,8 @@ function BadgeHex({ badge, unlocked, pinned, onTogglePinned }) {
         if (event.pointerType === "mouse") setHovered(false);
       }}
       aria-expanded={pinned}
-      aria-label={`${badge.name}, ${unlocked ? "earned" : "locked"}. ${badge.description}`}
-      className="group vq-badge-hex relative shrink-0 cursor-pointer touch-manipulation select-none rounded-[1.2rem] transition-transform duration-300 ease-out hover:z-10 hover:-translate-y-1 hover:scale-[1.03] focus-visible:z-10 focus-visible:outline-none active:scale-100"
+      aria-label={`${unlocked ? "Earned" : "Locked"}: ${badge.name}. ${badge.description}`}
+      className="group vq-badge-hex relative shrink-0 cursor-pointer touch-manipulation select-none rounded-[1.2rem] transition-[transform,filter] duration-300 ease-out hover:z-10 hover:-translate-y-1 hover:scale-[1.03] focus-visible:z-10 focus-visible:outline-none focus-visible:-translate-y-1 focus-visible:scale-[1.03] focus-visible:drop-shadow-[0_0_14px_rgba(241,203,114,0.55)] active:scale-100"
     >
       <span
         aria-hidden
@@ -244,7 +244,7 @@ function BadgeHex({ badge, unlocked, pinned, onTogglePinned }) {
           <span className="vq-flip-face vq-flip-front">
             <BadgeFront badge={badge} unlocked={unlocked} />
           </span>
-          <span className="vq-flip-face vq-flip-back">
+          <span className={cn("vq-flip-face vq-flip-back", !flipped && "invisible")}>
             <BadgeBack badge={badge} unlocked={unlocked} />
           </span>
         </span>
@@ -400,7 +400,7 @@ export default function Profile() {
             <button
               type="button"
               onClick={() => setAvatarOpen(true)}
-              aria-label="Change profile picture"
+              aria-label={`Change profile picture: ${initials}`}
               className="group relative grid size-[6.9rem] place-items-center rounded-full border-2 border-[#E9B84A]/80 bg-[#0D0905] p-[3px] shadow-[0_0_46px_-8px_rgba(233,184,74,0.55)] transition-colors hover:border-[#F3D488] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0703]"
             >
               <span className="grid size-full place-items-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_35%_20%,#3B2D1B,#17110A_58%,#090603)]">
@@ -538,8 +538,8 @@ export default function Profile() {
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-10 h-52 w-64 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(233,184,74,0.1),transparent_72%)] blur-2xl"
         />
-        <div className="relative flex items-center justify-between gap-3">
-          <div>
+        <div className="relative flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div className="min-w-0">
             <h2 className="text-[1.25rem] font-semibold tracking-[-0.025em] text-[#F3EBD9]">
               Badges
             </h2>
@@ -558,8 +558,8 @@ export default function Profile() {
         </div>
 
         <section className="relative mt-7 overflow-hidden rounded-[2rem] border border-[#E9B84A]/20 bg-[#0C0905]/80 p-5 pb-8 shadow-[inset_0_1px_0_rgba(255,244,205,0.035)] md:sticky md:top-24 md:mt-0">
-        <div className="relative flex items-center justify-between gap-3">
-          <div>
+        <div className="relative flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div className="min-w-0">
             <h2 className="text-[1.25rem] font-semibold tracking-[-0.025em] text-[#F3EBD9]">
               Trail Collection
             </h2>

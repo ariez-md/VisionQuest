@@ -117,7 +117,7 @@ export default function Login() {
         <p className="px-1 text-right text-xs text-[#9A8248]">
           <Link
             to="/forgot-password"
-            className="underline decoration-[#9A8248]/30 underline-offset-4 transition-colors hover:text-[#D9B65C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0703]"
+            className="vq-hit-slop inline-block py-1.5 underline decoration-[#9A8248]/30 underline-offset-4 transition-colors hover:text-[#D9B65C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0703]"
           >
             Forgot password?
           </Link>
@@ -158,7 +158,7 @@ export default function Login() {
         Don&apos;t have an account?{" "}
         <Link
           to="/register"
-          className="font-medium text-[#D9B65C] underline decoration-[#D9B65C]/30 underline-offset-4 transition-colors hover:text-[#EFCB74] hover:decoration-[#EFCB74]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0703]"
+          className="vq-hit-slop inline-block py-1.5 font-medium text-[#D9B65C] underline decoration-[#D9B65C]/30 underline-offset-4 transition-colors hover:text-[#EFCB74] hover:decoration-[#EFCB74]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0703]"
         >
           Create one here.
         </Link>

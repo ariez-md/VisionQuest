@@ -94,7 +94,9 @@ export default function AppShell({
   const addButtonLabel = addMenuOpen
     ? "Close quick add"
     : hasMenu
-      ? "Add new"
+      ? isDesktop
+        ? "Create new"
+        : "Add new"
       : addLabel;
 
   useEffect(() => {
@@ -248,23 +250,34 @@ export default function AppShell({
         data-open={addMenuOpen ? "true" : "false"}
         className={
           isDesktop
-            ? "group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[linear-gradient(180deg,#F2CE69,#D9A62B)] px-3.5 text-[0.875rem] font-semibold text-[#1A1206] shadow-[0_10px_24px_-14px_rgba(233,184,74,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] transition-[transform,filter,box-shadow] duration-200 hover:-translate-y-0.5 hover:brightness-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D488] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0703]"
-            : "vq-add-orb vq-gold-orb grid size-[3.25rem] shrink-0 place-items-center rounded-full transition-[transform,box-shadow,filter] duration-300 ease-out hover:-translate-y-0.5 active:scale-90 focus-visible:outline-none"
+            ? "group inline-flex h-11 items-center justify-center gap-2 rounded-full px-3.5 text-[0.875rem] font-semibold text-[#1A1206] transition-[transform,filter] duration-200 hover:-translate-y-0.5 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D488] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0703]"
+            : "group relative flex size-[52px] shrink-0 items-center justify-center rounded-full text-[#1B1002] transition-[transform,filter] duration-200 hover:-translate-y-0.5 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D488] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0703]"
         }
       >
-        {addMenuOpen ? (
-          <X className={`${isDesktop ? "size-4" : "vq-icon-in size-5"}`} strokeWidth={1.8} />
-        ) : (
-          <Plus
-            className={`${
-              isDesktop ? "size-4" : playNavIntro || addMenuMounted ? "vq-icon-in" : ""
-            } ${isDesktop ? "" : "size-[22px]"}`}
-            strokeWidth={1.8}
-          />
-        )}
-        {isDesktop && (
-          <span className="hidden lg:inline">{hasMenu ? "Create" : addLabel}</span>
-        )}
+        <span
+          aria-hidden
+          data-open={addMenuOpen ? "true" : "false"}
+          className={
+            isDesktop
+              ? "vq-gold-button absolute inset-0 rounded-full"
+              : "vq-gold-orb absolute inset-0 rounded-full"
+          }
+        />
+        <span className="relative inline-flex items-center justify-center gap-2">
+          {addMenuOpen ? (
+            <X className={`${isDesktop ? "size-4" : "vq-icon-in size-5"}`} strokeWidth={1.8} />
+          ) : (
+            <Plus
+              className={`${
+                isDesktop ? "size-4" : playNavIntro || addMenuMounted ? "vq-icon-in" : ""
+              } ${isDesktop ? "" : "size-[22px]"}`}
+              strokeWidth={1.8}
+            />
+          )}
+          {isDesktop && (
+            <span className="hidden lg:inline">{hasMenu ? "Create" : addLabel}</span>
+          )}
+        </span>
       </button>
 
       {hasMenu && addMenuMounted && (
@@ -444,7 +457,7 @@ export default function AppShell({
               <button
                 type="button"
                 onClick={() => onNavigate?.("profile")}
-                aria-label="Open profile"
+                aria-label={initials ? `Open profile: ${initials}` : "Open profile"}
                 title={currentUser?.name || "Profile"}
                 className="ml-0.5 grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-[#E9B84A]/35 bg-[#171008] text-[0.75rem] font-semibold text-[#E9C46A] transition-colors hover:border-[#E9B84A]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/50"
               >
@@ -477,17 +490,17 @@ export default function AppShell({
       {!isDesktop && (
       <nav
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(1.1rem,env(safe-area-inset-bottom))] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-[16px] pb-[max(1.1rem,env(safe-area-inset-bottom))] md:hidden"
       >
-        <div className="flex items-center justify-center gap-2.5">
+        <div className="flex min-w-0 items-center justify-center gap-[10px]">
           <div
-            className={`${playNavIntro ? "vq-nav-pill-in" : ""} flex items-center rounded-full border border-white/[0.08] bg-[#100D09]/90 p-1.5 shadow-[0_20px_45px_-20px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,244,205,0.05)] backdrop-blur-2xl`}
+            className={`${playNavIntro ? "vq-nav-pill-in" : ""} flex items-center rounded-full border border-white/[0.08] bg-[#100D09]/90 p-[5px] shadow-[0_20px_45px_-20px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,244,205,0.05)] backdrop-blur-2xl`}
           >
             <div className="relative flex items-center gap-1">
               <span
                 aria-hidden
-                className="pointer-events-none absolute left-0 top-0 size-11 transition-transform duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                style={{ transform: `translate3d(${activeIndex * 48}px, 0, 0)` }}
+                className="pointer-events-none absolute left-0 top-0 h-[44px] w-[48px] transition-transform duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                style={{ transform: `translate3d(${activeIndex * 52}px, 0, 0)` }}
               >
                 <span
                   className={`${playNavIntro ? "vq-indicator-in" : ""} absolute inset-0 rounded-full bg-[#F6EEDC]/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_8px_18px_-12px_rgba(0,0,0,0.8)]`}
@@ -504,20 +517,28 @@ export default function AppShell({
                     onClick={() => onNavigate?.(id)}
                     aria-label={label}
                     aria-current={isActive ? "page" : undefined}
-                    className={`group relative z-10 grid size-11 place-items-center rounded-full transition-[transform,color] duration-300 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/50 ${
+                    className={`group relative z-10 flex h-[44px] w-[48px] shrink-0 flex-col items-center justify-center gap-[2px] rounded-full transition-[transform,color] duration-300 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/50 ${
                       isActive
                         ? "text-[#F7EFDD]"
-                        : "text-[#857C6C] hover:text-[#D8CDB6]"
+                        : "text-[#B7AB95] hover:text-[#E6DCC6]"
                     }`}
                   >
                     <Icon
-                      className={`size-[21px] transition-transform duration-300 ease-out ${
+                      className={`size-[19px] transition-transform duration-300 ease-out ${
                         isActive
-                          ? "scale-105"
+                          ? "-translate-y-px"
                           : "group-hover:-translate-y-0.5 group-hover:scale-105"
                       }`}
                       strokeWidth={1.75}
                     />
+                    <span
+                      aria-hidden
+                      className={`text-[9px] font-semibold leading-none tracking-[0.02em] transition-opacity duration-200 ${
+                        isActive ? "opacity-100" : "opacity-70"
+                      }`}
+                    >
+                      {label}
+                    </span>
                   </button>
                 );
               })}

@@ -340,7 +340,7 @@ export default function JourneyCard({
         <div className="flex flex-col items-start gap-3 min-[380px]:flex-row min-[380px]:items-start min-[380px]:justify-between min-[380px]:gap-4">
           <div className="w-full min-w-0 min-[380px]:w-auto">
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <p className="font-heading text-[2.35rem] font-semibold leading-none tracking-[-0.06em] text-[#F7EFDD] tabular-nums">
+              <p className="font-heading text-[2.35rem] font-semibold leading-none tracking-[-0.04em] text-[#F7EFDD] tabular-nums">
                 {formatDistance(displayTotal)}
               </p>
               {todayMeters > 0 && (
@@ -432,27 +432,18 @@ export default function JourneyCard({
                     streakDays: projectedStreakDays,
                     buff,
                   }).meters;
-              const meta = [
-                FREQUENCY_LABEL[task.frequency] ?? "Quest",
-                dueCopy,
-                habit.isHabit ? "Habit" : null,
-                `${task.xpReward} XP`,
-              ]
-                .filter(Boolean)
-                .join(", ");
-
               return (
                 <button
                   key={task.id}
                   type="button"
                   onClick={() => toggleTaskComplete(task.id)}
                   aria-pressed={done}
-                  aria-label={`${done ? "Mark as not done" : "Complete"}: ${task.title}. ${meta}`}
                   className={cn(
                     "group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors hover:bg-white/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60",
                     done && "opacity-55"
                   )}
                 >
+                  <span className="sr-only">{done ? "Mark as not done: " : "Complete: "}</span>
                   <span
                     className={cn(
                       "grid size-[1.45rem] shrink-0 place-items-center rounded-full border transition-colors",

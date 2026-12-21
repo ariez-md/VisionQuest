@@ -477,6 +477,10 @@
   }
   body {
     @apply bg-background font-sans text-foreground;
+    /* Slight optical lift: the tightest UI copy (12px labels, meta lines) reads
+       better at 13px on the dark surfaces without rescaling the layout grid. */
+    --vq-text-scale: 1.0625;
+    font-size: calc(1rem * var(--vq-text-scale));
     overflow-wrap: break-word;
   }
   h1,
@@ -648,10 +652,14 @@ html[data-reduce-motion="true"] *::after {
     animation: vq-menu-item-in 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
+  /* The gold surface can also be painted on an absolutely positioned overlay
+     (see the nav Add button), so the gradient never bleeds under the border. */
   .vq-gold-button,
   .vq-gold-orb {
     border: 1px solid rgba(255, 239, 185, 0.55);
     background-image: linear-gradient(180deg, #f9df9a 0%, #edbf4d 46%, #ce951e 100%);
+    background-origin: border-box;
+    background-clip: padding-box;
     color: #1b1002;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.6),
@@ -681,6 +689,11 @@ html[data-reduce-motion="true"] *::after {
   .vq-gold-button:hover {
     filter: saturate(1.04);
     transform: translateY(-1px);
+  }
+
+  .vq-gold-button[data-open="true"],
+  .vq-gold-orb[data-open="true"] {
+    background-image: linear-gradient(180deg, #fff0b8 0%, #f0c65a 46%, #d59c23 100%);
   }
 
   .vq-gold-button:active {
@@ -718,7 +731,6 @@ html[data-reduce-motion="true"] *::after {
   }
 
   .vq-gold-orb[data-open="true"] {
-    background-image: linear-gradient(180deg, #fff0b8 0%, #f0c65a 46%, #d59c23 100%);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.7),
       inset 0 -1px 0 rgba(112, 69, 6, 0.24),
@@ -2609,5 +2621,25 @@ html[data-comfort="true"] .vq-prose {
 @media (pointer: coarse) {
   .vq-hit-slop::after {
     inset: -0.75rem;
+  }
+}
+
+/* Coarse pointers get the 44px target floor from WCAG 2.5.8 in one place, so
+   small inline links and icon buttons do not each need bespoke padding. */
+@media (pointer: coarse) {
+  a[href],
+  button,
+  [role="button"],
+  summary,
+  [role="tab"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Quiet links that live inside a sentence still keep their line rhythm. */
+  p a[href],
+  li a[href] {
+    display: inline-flex;
+    align-items: center;
   }
 }
