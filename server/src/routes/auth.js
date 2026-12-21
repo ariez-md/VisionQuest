@@ -35,7 +35,9 @@ const resetLimit = rateLimit({
 });
 const demoLimit = rateLimit({
   name: "demo",
-  max: 30,
+  // Overridable so automated suites (one fresh account per test) can run
+  // without tripping the public anti-abuse ceiling.
+  max: Number(process.env.DEMO_SESSION_LIMIT ?? 30),
   message: "Too many demo sessions. Try again later.",
 });
 

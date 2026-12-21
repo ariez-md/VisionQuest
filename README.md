@@ -95,10 +95,35 @@ npm run dev
 
 ## Tests
 
+Two suites, both run by CI on every push (`.github/workflows/ci.yml`).
+
 ```bash
+# API integration tests (needs MongoDB on 127.0.0.1:27017)
 cd server
 npm test
+
+# Browser end-to-end suite (needs MongoDB; boots the API and Vite itself)
+cd e2e
+npm install
+npx playwright install chromium
+npm test
 ```
+
+The end-to-end suite starts the API on port 4100 against a `visionquest_e2e`
+database and Vite on port 5199, then points Vite at that API. Every test signs
+in as its own freshly seeded demo account, so tests never share state. To run
+against a stack you already have running, set `VQ_BASE`; to reuse a different
+Mongo, set `MONGODB_URI`.
+
+| Spec | Covers |
+| --- | --- |
+| `journey.spec.js` | Landing to login to demo, completing a quest, filtering and creating quests, creating an event, badge and command palette, 404 |
+| `dashboard.spec.js` | Dashboard hierarchy: one heading, one highlighted quest, streak chip and its dialog, phone layout and tap sizes |
+| `notifications.spec.js` | Notification and "Coming up" deep links, route titles |
+| `focus-timer.spec.js` | Focus session survives its dialog closing and announces completion |
+| `onboarding.spec.js` | A brand new account's empty dashboard and empty-events entry point |
+| `responsive.spec.js` | No horizontal overflow on every route from 320px up, including a raised root font size |
+| `a11y.spec.js` | axe-core WCAG 2.2 A/AA and best-practice pass on every route at three widths |
 
 ## Layout
 
@@ -108,6 +133,8 @@ client/
   src/context/      app state and task actions
   src/lib/          game rules (gamification, journey, collectibles), API client
   src/pages/        one file per route
+e2e/
+  tests/            Playwright specs and the demo-account fixture
 server/
   src/routes/       HTTP handlers
   src/domain.js     business rules, independent of Express
