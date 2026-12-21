@@ -227,12 +227,6 @@ export default function JourneyCard({
   }
 
   const milestone = lastAward?.milestone;
-  const previousLabel = progress.previous
-    ? `${progress.previous.name} · ${formatDistance(progress.previous.meters)}`
-    : "Start";
-  const nextLabel = progress.next
-    ? `${progress.next.name} · ${formatDistance(progress.next.meters)}`
-    : "Horizon";
 
   return (
     <section
@@ -336,84 +330,55 @@ export default function JourneyCard({
 
       </div>
 
-      <div className="px-5 pt-4">
-        <div className="flex flex-col items-start gap-3 min-[380px]:flex-row min-[380px]:items-start min-[380px]:justify-between min-[380px]:gap-4">
-          <div className="w-full min-w-0 min-[380px]:w-auto">
-            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <p className="font-heading text-[2.35rem] font-semibold leading-none tracking-[-0.04em] text-[#F7EFDD] tabular-nums">
-                {formatDistance(displayTotal)}
-              </p>
-              {todayMeters > 0 && (
-                <span className="text-[0.75rem] font-medium text-[#B99A5B]">
-                  {formatDistanceGain(todayMeters)} today
-                </span>
-              )}
-            </div>
-            <p className="mt-1.5 text-[0.8125rem] text-[#8F8574]">Total distance</p>
-          </div>
-
-          <button
-            type="button"
-            onClick={onOpenStreak}
-            className="flex shrink-0 items-center gap-2 rounded-2xl border border-[#E9B84A]/18 bg-[#E9B84A]/[0.055] px-3 py-2 text-left transition-colors hover:border-[#E9B84A]/35 hover:bg-[#E9B84A]/[0.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
-          >
-            <span className="grid size-7 place-items-center rounded-full bg-[#E9B84A]/12 text-[#E9C46A]">
-              <Flame className="size-3.5" strokeWidth={2} />
-            </span>
-            <span>
-              <span className="block text-[0.8125rem] font-semibold leading-tight text-[#F1D28D]">
-                {rewardMultiplier}× bonus
-              </span>
-              <span className="mt-0.5 block text-[0.75rem] leading-tight text-[#8D8069]">
-                {streakLabel}
-              </span>
-            </span>
-          </button>
-        </div>
-
-        <div className="mt-4">
-          <div className="flex items-center justify-between gap-4 text-[0.75rem] text-[#8F8574] max-[399px]:flex-col max-[399px]:items-start max-[399px]:gap-1">
-            <span className="truncate max-[399px]:max-w-full">{previousLabel}</span>
-            <span className="shrink-0 tabular-nums text-[#B99A5B]">
-              {progress.next ? `${formatDistance(progress.remaining)} to next` : "All markers cleared"}
-            </span>
-            <span className="truncate text-right max-[399px]:max-w-full max-[399px]:text-left">{nextLabel}</span>
-          </div>
-          <div className="relative mt-2 h-[5px] overflow-hidden rounded-full bg-white/[0.07]">
-            <span
-              className="block h-full rounded-full bg-[linear-gradient(90deg,#B9831D,#F2CE69)] shadow-[0_0_16px_rgba(233,184,74,0.28)] transition-[width] duration-300 ease-out"
-              style={{ width: `${Math.max(progress.progress * 100, 1.5)}%` }}
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-4 border-t border-white/[0.055]">
-        <div className="flex items-center justify-between gap-4 px-5 pb-1.5 pt-3.5">
+      <div className="border-t border-white/[0.055]">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 pb-1.5 pt-3.5">
           <div className="flex items-baseline gap-2">
-            <h2 className="text-[0.88rem] font-semibold tracking-[-0.01em] text-[#E8DDC8]">
+            <h2 className="text-[0.95rem] font-semibold tracking-[-0.01em] text-[#F0E6D2]">
               Today’s quests
             </h2>
             <span className="text-[0.75rem] text-[#8F8574]">
               {pendingCount ? `${pendingCount} left` : tasks.length ? "All clear" : "No quests"}
             </span>
           </div>
-          {tasks.length > 3 && (
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={onViewAll}
-              className="inline-flex min-h-11 items-center px-1 text-[0.75rem] font-medium text-[#C4A45F] transition-colors hover:text-[#F2CE69] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
+              onClick={onOpenStreak}
+              aria-label={
+                streakDays > 0
+                  ? `${rewardMultiplier}× ${streakDays}d streak. Open streak details`
+                  : `${rewardMultiplier}× distance bonus. Open streak details`
+              }
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#E9B84A]/18 bg-[#E9B84A]/[0.055] pl-2 pr-2.5 text-[#E9C46A] transition-colors hover:border-[#E9B84A]/35 hover:bg-[#E9B84A]/[0.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
             >
-              View all
+              <Flame className="size-3.5" strokeWidth={2.1} aria-hidden="true" />
+              <span className="text-[0.75rem] font-semibold tabular-nums text-[#F1D28D]">
+                {rewardMultiplier}×
+              </span>
+              {streakDays > 0 && (
+                <span aria-hidden="true" className="text-[0.75rem] tabular-nums text-[#A8935F]">
+                  {streakDays}d
+                </span>
+              )}
             </button>
-          )}
+            {tasks.length > 3 && (
+              <button
+                type="button"
+                onClick={onViewAll}
+                className="inline-flex min-h-9 items-center px-1.5 text-[0.75rem] font-medium text-[#C4A45F] transition-colors hover:text-[#F2CE69] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60"
+              >
+                View all
+              </button>
+            )}
+          </div>
         </div>
 
         {visibleQuests.length ? (
           <div className="px-2 pb-2">
-            {visibleQuests.map((task) => {
+            {visibleQuests.map((task, index) => {
               const done = isTaskDone(task, today);
               const habit = habitInfo(task);
+              const isNext = !done && visibleQuests.findIndex((item) => !isTaskDone(item, today)) === index;
               const dueCopy =
                 !done && task.frequency === "one-time" && task.dueDate
                   ? task.dueDate < today
@@ -440,6 +405,7 @@ export default function JourneyCard({
                   aria-pressed={done}
                   className={cn(
                     "group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors hover:bg-white/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60",
+                    isNext && "border border-[#E9B84A]/25 bg-[#E9B84A]/[0.055] hover:bg-[#E9B84A]/[0.09]",
                     done && "opacity-55"
                   )}
                 >
@@ -449,7 +415,9 @@ export default function JourneyCard({
                       "grid size-[1.45rem] shrink-0 place-items-center rounded-full border transition-colors",
                       done
                         ? "border-[#E9B84A] bg-[#E9B84A] text-[#241804]"
-                        : "border-white/20 bg-white/[0.025] text-transparent group-hover:border-[#E9B84A]/60"
+                        : isNext
+                          ? "border-[#E9B84A]/70 bg-[#E9B84A]/15 text-transparent group-hover:border-[#E9B84A] group-hover:bg-[#E9B84A] group-hover:text-[#241804]"
+                          : "border-white/20 bg-white/[0.025] text-transparent group-hover:border-[#E9B84A]/60"
                     )}
                   >
                     <Check className="size-3" strokeWidth={2.8} />
@@ -458,13 +426,20 @@ export default function JourneyCard({
                   <span className="min-w-0 flex-1">
                     <span
                       className={cn(
-                        "block truncate text-[0.9375rem] font-medium text-[#EEE4D0]",
+                        "block truncate font-medium text-[#EEE4D0]",
+                        isNext ? "text-[0.9875rem]" : "text-[0.9375rem]",
                         done && "text-[#8C806C] line-through decoration-[#8C806C]/60"
                       )}
                     >
                       {task.title}
                     </span>
                     <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[0.75rem] text-[#8F8574]">
+                      {isNext && (
+                        <>
+                          <span className="font-semibold text-[#E0B04A]">Next up</span>
+                          <span aria-hidden>·</span>
+                        </>
+                      )}
                       <span>{FREQUENCY_LABEL[task.frequency] ?? "Quest"}</span>
                       {dueCopy && (
                         <>
@@ -514,6 +489,26 @@ export default function JourneyCard({
             </button>
           </div>
         )}
+
+        <div className="px-5 pb-4 pt-1">
+          <div className="flex items-center justify-between gap-3 text-[0.75rem] text-[#8F8574]">
+            <span className="min-w-0 truncate">
+              {formatDistance(displayTotal)} walked
+              {todayMeters > 0 && (
+                <span className="text-[#B99A5B]"> · {formatDistanceGain(todayMeters)} today</span>
+              )}
+            </span>
+            <span className="shrink-0 tabular-nums text-[#A99D88]">
+              {progress.next ? `${formatDistance(progress.remaining)} to next marker` : "All markers cleared"}
+            </span>
+          </div>
+          <div className="relative mt-2 h-[3px] overflow-hidden rounded-full bg-white/[0.07]">
+            <span
+              className="block h-full rounded-full bg-[linear-gradient(90deg,#B9831D,#F2CE69)] transition-[width] duration-300 ease-out"
+              style={{ width: `${Math.max(progress.progress * 100, 1.5)}%` }}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

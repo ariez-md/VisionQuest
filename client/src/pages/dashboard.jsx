@@ -294,10 +294,10 @@ export default function Dashboard() {
     <>
       <header className="flex items-start justify-between gap-4">
         <h1 className="min-w-0 flex-1">
-          <span className="block text-[1.15rem] font-normal text-[#D6C9B2]">
+          <span className="block text-[1rem] font-normal text-[#C9BBA1]">
             {greeting()},
           </span>
-          <span className="mt-0.5 block truncate text-[clamp(2.6rem,12vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-[#F7EFDD]">
+          <span className="mt-0.5 block truncate text-[clamp(2.1rem,10vw,2.75rem)] font-semibold leading-[1.06] tracking-[-0.045em] text-[#F7EFDD]">
             {firstName}!
           </span>
         </h1>
@@ -338,32 +338,32 @@ export default function Dashboard() {
         <aside className="min-w-0 space-y-6 md:sticky md:top-24 md:col-start-2 md:row-span-2 md:row-start-1">
           <section
             aria-labelledby="week-heading"
-            className="relative rounded-[1.75rem] border border-[#E9B84A]/25 bg-[#0F0B06]/80 p-5 shadow-[inset_0_1px_0_rgba(255,244,205,0.04)] sm:p-6"
+            className="relative rounded-[1.75rem] border border-white/[0.07] bg-[#0F0B06]/70 p-5 shadow-[inset_0_1px_0_rgba(255,244,205,0.035)]"
           >
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 overflow-hidden rounded-[1.75rem]"
         >
-          <div className="absolute -right-12 -top-16 size-56 rounded-full bg-[radial-gradient(circle,rgba(214,150,24,0.16),transparent_68%)]" />
+          <div className="absolute -right-12 -top-16 size-56 rounded-full bg-[radial-gradient(circle,rgba(214,150,24,0.1),transparent_68%)]" />
         </div>
 
         <div className="relative flex items-center justify-between gap-5">
           <div className="min-w-0">
             <h2
               id="week-heading"
-              className="text-[0.8125rem] font-semibold uppercase tracking-[0.18em] text-[#CFC2AA]"
+              className="text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-[#A6977D]"
             >
               This week
             </h2>
-            <p className="mt-3 flex items-baseline gap-1.5 leading-none">
-              <span className="text-[3.4rem] font-semibold tracking-[-0.05em] text-[#F7EFDD]">
+            <p className="mt-2 flex items-baseline gap-1.5 leading-none">
+              <span className="text-[2.75rem] font-semibold tracking-[-0.05em] text-[#F2E8D4]">
                 {weekCompletions}
               </span>
-              <span className="text-[1.6rem] font-medium text-[#9A8F7B]">
+              <span className="text-[1.25rem] font-medium text-[#8F8574]">
                 / {weekOpportunities}
               </span>
             </p>
-            <p className="mt-2 text-[0.9375rem] text-[#9A8F7B]">quests completed</p>
+            <p className="mt-2 text-[0.875rem] text-[#8F8574]">quests completed</p>
           </div>
 
           <LevelRing level={level} progress={progress} xp={totalXP} />
@@ -436,14 +436,21 @@ export default function Dashboard() {
           className="mt-2 scroll-mt-6 md:col-start-1 md:row-start-2 md:mt-0 md:scroll-mt-24"
         >
         <div className="flex items-end justify-between gap-4">
-          <h2 className="text-[1.3rem] font-semibold tracking-[-0.02em] text-[#F3EBD9]">
-            Upcoming Events
-          </h2>
+          <div className="flex items-baseline gap-2">
+            <h2 className="text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-[#A6977D]">
+              Upcoming events
+            </h2>
+            {upcomingEvents.length > 0 && (
+              <span className="text-[0.75rem] text-[#7C7364]">
+                {upcomingEvents.length}
+              </span>
+            )}
+          </div>
           {upcomingEvents.length > 2 && (
             <button
               type="button"
               onClick={() => navigate("/events")}
-              className="group -my-2 inline-flex min-h-11 shrink-0 items-center gap-1.5 px-1 text-sm text-[#B7AB95] transition-colors hover:text-[#E9D9B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/50"
+              className="group -my-2 inline-flex min-h-11 shrink-0 items-center gap-1.5 px-1 text-[0.8125rem] text-[#A99D88] transition-colors hover:text-[#E9D9B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A]/50"
             >
               See all
               <ArrowRight
