@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, X } from "lucide-react";
+import { Pause, Play, RotateCcw, Timer, X } from "lucide-react";
 
 import {
   Dialog,
@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { DialogBackdrop, dialogShellClass } from "@/components/dialog-kit";
 import { todayISO } from "@/lib/date";
+import { notify } from "@/lib/notify";
 import { isTaskDone } from "@/lib/tasks";
 import { cn } from "@/lib/utils";
 
@@ -103,6 +104,8 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
   const [customOpen, setCustomOpen] = useState(false);
   const [custom, setCustom] = useState(loadCustomTime);
   const endAtRef = useRef(0);
+  const sessionTaskRef = useRef(null);
+  const notifiedRef = useRef(false);
 
   const done = task ? isTaskDone(task, todayISO()) : false;
   const finished = remaining === 0;
@@ -111,28 +114,48 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
   const progress = Math.max(0, Math.min(1, elapsed));
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || !task?.id || sessionTaskRef.current === task.id) return;
+    sessionTaskRef.current = task.id;
     setDuration(25 * 60);
     setRemaining(25 * 60);
     setRunning(false);
     setCustomOpen(false);
     endAtRef.current = 0;
+    notifiedRef.current = false;
   }, [open, task?.id]);
 
   useEffect(() => {
-    if (!open || !running) return undefined;
+    if (!done || !running) return;
+    setRunning(false);
+    endAtRef.current = 0;
+  }, [done, running]);
+
+  useEffect(() => {
+    if (!running) return undefined;
 
     const tick = () => {
       const next = Math.max(0, Math.ceil((endAtRef.current - Date.now()) / 1000));
       setRemaining(next);
-      if (next === 0) setRunning(false);
+      if (next === 0) {
+        setRunning(false);
+        if (!notifiedRef.current) {
+          notifiedRef.current = true;
+          notify({
+            title: "Focus session complete",
+            description: task?.title
+              ? `${task.title} is ready when you are.`
+              : "Your quest is ready when you are.",
+            icon: Timer,
+          });
+        }
+      }
     };
 
     tick();
     const interval = window.setInterval(tick, 250);
 
     return () => window.clearInterval(interval);
-  }, [open, running]);
+  }, [running, task?.title]);
 
   function selectPreset(nextMinutes) {
     if (running) return;
@@ -140,6 +163,7 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
     setCustomOpen(false);
     setDuration(nextDuration);
     setRemaining(nextDuration);
+    notifiedRef.current = false;
   }
 
   function selectCustom() {
@@ -148,6 +172,7 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
     setCustomOpen(true);
     setDuration(nextDuration);
     setRemaining(nextDuration);
+    notifiedRef.current = false;
   }
 
   function updateCustom(unit, value) {
@@ -157,6 +182,7 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
     setCustom(next);
     setDuration(nextDuration);
     setRemaining(nextDuration);
+    notifiedRef.current = false;
     try {
       localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(next));
     } catch {
@@ -174,6 +200,7 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
 
     if (remaining <= 0) return;
     endAtRef.current = Date.now() + remaining * 1000;
+    notifiedRef.current = false;
     setRunning(true);
   }
 
@@ -181,6 +208,7 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
     setRunning(false);
     setRemaining(duration);
     endAtRef.current = 0;
+    notifiedRef.current = false;
   }
 
   function handleComplete() {
@@ -280,13 +308,17 @@ export default function FocusDialog({ task, open, onOpenChange, onComplete }) {
                 {duration === 0
                   ? "Set time"
                   : finished
-                    ? "Time"
+                    ? "Time’s up"
                     : running
                       ? "In progress"
                       : "Ready"}
               </span>
             </div>
           </div>
+
+          <span role="status" aria-live="polite" className="sr-only">
+            {finished && duration > 0 ? "Focus session complete." : ""}
+          </span>
 
           <div className="mt-5 flex justify-center gap-1.5">
             {PRESETS.map((value) => {

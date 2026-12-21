@@ -1,7 +1,10 @@
-import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Compass } from "lucide-react";
 
 import { Emblem, Wordmark } from "@/components/brand-mark";
+import { useApp } from "@/context/app-context";
+import { notify } from "@/lib/notify";
 
 function DialBackdrop({ className = "" }) {
   return (
@@ -23,6 +26,25 @@ function DialBackdrop({ className = "" }) {
 }
 
 export default function Landing() {
+  const { loginDemo } = useApp();
+  const navigate = useNavigate();
+  const [demoLoading, setDemoLoading] = useState(false);
+  const [demoError, setDemoError] = useState("");
+
+  async function handleDemo() {
+    if (demoLoading) return;
+    setDemoError("");
+    setDemoLoading(true);
+    const result = await loginDemo();
+    setDemoLoading(false);
+    if (!result.ok) {
+      setDemoError(result.error || "Couldn't open the demo. Please try again.");
+      return;
+    }
+    notify({ title: "Demo ready", icon: Compass });
+    navigate("/dashboard");
+  }
+
   useEffect(() => {
     const { body, documentElement } = document;
     const prevBody = body.style.backgroundColor;
@@ -148,7 +170,21 @@ export default function Landing() {
             >
               Log in
             </Link>
+            <span aria-hidden className="mx-1.5 text-[#6B582D]">·</span>
+            <button
+              type="button"
+              onClick={handleDemo}
+              disabled={demoLoading}
+              className="vq-hit-slop inline-block py-1.5 font-medium text-[#D9B65C] underline decoration-[#D9B65C]/30 underline-offset-4 transition-colors hover:text-[#EFCB74] hover:decoration-[#EFCB74]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B94A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0703] disabled:cursor-wait disabled:opacity-70"
+            >
+              {demoLoading ? "Opening the demo…" : "Try the demo"}
+            </button>
           </p>
+          {demoError && (
+            <p role="alert" className="mt-1 px-2 text-xs text-[#E9A28C]">
+              {demoError}
+            </p>
+          )}
         </div>
       </main>
     </div>

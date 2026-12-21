@@ -19,16 +19,25 @@ const EventAlbum = lazy(() => import("@/pages/event-album"));
 const Profile = lazy(() => import("@/pages/profile"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
+function pageTitle(pathname) {
+  if (pathname === "/login") return "Log in | VisionQuest";
+  if (pathname === "/register") return "Create account | VisionQuest";
+  if (pathname === "/forgot-password") return "Reset password | VisionQuest";
+  if (pathname === "/reset-password") return "Choose a new password | VisionQuest";
+  if (pathname === "/dashboard") return "Dashboard | VisionQuest";
+  if (pathname === "/quests") return "Quests | VisionQuest";
+  if (pathname === "/events") return "Events | VisionQuest";
+  if (pathname.startsWith("/events/")) return "Event album | VisionQuest";
+  if (pathname === "/profile") return "Profile | VisionQuest";
+  if (pathname === "/") return "VisionQuest";
+  return "Page not found | VisionQuest";
+}
+
 function DocumentTitle() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    document.title =
-      pathname === "/login" || pathname === "/register"
-        ? "VisionQuest - log in or sign up"
-        : pathname === "/forgot-password" || pathname === "/reset-password"
-          ? "Find your account | VisionQuest"
-          : "VisionQuest";
+    document.title = pageTitle(pathname);
   }, [pathname]);
 
   return null;

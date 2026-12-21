@@ -272,8 +272,15 @@ export default function Dashboard() {
     today
   );
 
-  const nextUpQuests = todaysQuests
-    .filter((task) => !isTaskDone(task, today))
+  const upcomingQuests = userTasks
+    .filter(
+      (task) =>
+        task.frequency === "one-time" &&
+        task.dueDate &&
+        task.dueDate > today &&
+        !isTaskDone(task, today)
+    )
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
     .slice(0, 3);
 
   const notifications = buildNotifications(userTasks, userEvents);
@@ -373,11 +380,17 @@ export default function Dashboard() {
         </button>
           </section>
 
-          {nextUpQuests.length > 0 && (
-            <section className="hidden md:block rounded-[1.75rem] border border-white/[0.07] bg-[#0F0B06]/70 p-5 shadow-[inset_0_1px_0_rgba(255,244,205,0.035)]">
+          {upcomingQuests.length > 0 && (
+            <section
+              aria-labelledby="coming-up-heading"
+              className="hidden md:block rounded-[1.75rem] border border-white/[0.07] bg-[#0F0B06]/70 p-5 shadow-[inset_0_1px_0_rgba(255,244,205,0.035)]"
+            >
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-[#A6977D]">
-                  Next up
+                <h2
+                  id="coming-up-heading"
+                  className="text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-[#A6977D]"
+                >
+                  Coming up
                 </h2>
                 <Link
                   to="/quests"
@@ -387,7 +400,7 @@ export default function Dashboard() {
                 </Link>
               </div>
               <ul className="mt-3 space-y-1.5">
-                {nextUpQuests.map((task) => (
+                {upcomingQuests.map((task) => (
                   <li key={task.id}>
                     <Link
                       to={`/quests?quest=${encodeURIComponent(task.id)}`}
@@ -401,15 +414,7 @@ export default function Dashboard() {
                           {task.title}
                         </span>
                         <span className="mt-0.5 block text-[0.75rem] text-[#8B8170]">
-                          {task.dueDate
-                            ? task.dueDate < today
-                              ? "Overdue"
-                              : relativeDayLabel(task.dueDate, today)
-                            : task.frequency === "weekly"
-                              ? "Weekly"
-                              : task.frequency === "daily"
-                                ? "Daily"
-                                : "Anytime"}
+                          {relativeDayLabel(task.dueDate, today)}
                           {" · "}
                           {task.xpReward ?? 0} XP
                         </span>
@@ -451,11 +456,12 @@ export default function Dashboard() {
 
         <div className="no-scrollbar -mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
           {upcomingEvents.length === 0 ? (
-            <Link
-              to="/events"
-              className="group flex h-[10.5rem] w-full flex-col justify-end rounded-[1.5rem] border border-dashed border-[#E9B84A]/20 bg-[#0E0A06]/60 p-4 transition-colors hover:border-[#E9B84A]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60 md:col-span-2"
+            <button
+              type="button"
+              onClick={() => setEventAddOpen(true)}
+              className="group flex h-[10.5rem] w-full flex-col justify-end rounded-[1.5rem] border border-dashed border-[#E9B84A]/20 bg-[#0E0A06]/60 p-4 text-left transition-colors hover:border-[#E9B84A]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B84A]/60 md:col-span-2"
             >
-              <p className="text-[1.02rem] font-semibold text-[#EDE3CF]">Nothing planned yet</p>
+              <span className="block text-[1.02rem] font-semibold text-[#EDE3CF]">Nothing planned yet</span>
               <span className="mt-3 inline-flex items-center gap-1 text-[0.8125rem] font-medium text-[#C9A85B]">
                 Plan something
                 <ArrowRight
@@ -463,7 +469,7 @@ export default function Dashboard() {
                   strokeWidth={1.9}
                 />
               </span>
-            </Link>
+            </button>
           ) : (
             upcomingEvents.map((event) => {
               const start = event.startDate || event.endDate;

@@ -10,6 +10,10 @@ function questCount(count) {
   return count + (count === 1 ? " quest" : " quests");
 }
 
+function questLink(task) {
+  return `/quests?quest=${encodeURIComponent(task.id)}`;
+}
+
 function shortList(titles, max = 2) {
   if (titles.length <= max) return titles.join(", ");
   return titles.slice(0, max).join(", ") + " +" + (titles.length - max);
@@ -63,7 +67,7 @@ export function buildNotifications(tasks = [], events = [], today = null) {
           ? `Was due ${pastWords(oldest)}`
           : shortList(overdue.map((task) => task.title)),
       meta: oldest + "d late",
-      to: "/quests",
+      to: overdue.length === 1 ? questLink(overdue[0]) : "/quests",
       attention: true,
     });
   }
@@ -94,7 +98,7 @@ export function buildNotifications(tasks = [], events = [], today = null) {
       title: `${questCount(todayOpen.length)} left today`,
       detail: parts.join(" · "),
       meta: "Today",
-      to: "/quests",
+      to: todayOpen.length === 1 ? questLink(todayOpen[0]) : "/quests",
       attention: streakAtRisk || dueToday > 0,
     });
   }
@@ -126,7 +130,7 @@ export function buildNotifications(tasks = [], events = [], today = null) {
       detail: detail.join(" · "),
       meta: eventTiming(days, started),
       sortAt: Math.max(0, days),
-      to: "/events",
+      to: `/events?event=${encodeURIComponent(event.id)}`,
       attention: started || days <= 3,
     });
   });
@@ -157,7 +161,7 @@ export function buildNotifications(tasks = [], events = [], today = null) {
           : shortList(dueSoon.map((task) => task.title)),
       meta: nextDue,
       sortAt: days,
-      to: "/quests",
+      to: dueSoon.length === 1 ? questLink(dueSoon[0]) : "/quests",
       attention: false,
     });
   }

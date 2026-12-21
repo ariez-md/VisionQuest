@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
 const REPEAT_OPTIONS = [
   { value: "daily", label: "Daily", Icon: Sun },
   { value: "weekly", label: "Weekly", Icon: CalendarRange },
-  { value: "one-time", label: "Once", Icon: Target },
+  { value: "one-time", label: "One-time", Icon: Target },
 ];
 
 export default function QuestDialog({ open, onOpenChange, task = null }) {
